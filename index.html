@@ -765,7 +765,7 @@ $('submitAuth').disabled=true;
 message('Please wait…');
 try{
 if(mode==='signup'){
-let {error}=await db.auth.signUp({email,password});
+let {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
 if(error)throw error;
 pendingEmail=email;
 $('authFields').style.display='none';
