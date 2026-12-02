@@ -1,4 +1,4 @@
-const CACHE_NAME='cyber-app-v1';
+const CACHE_NAME='cyber-app-v2';
 const APP_SHELL=[
  '/hardwood-legends/index.html',
  '/hardwood-legends/manifest.webmanifest',
