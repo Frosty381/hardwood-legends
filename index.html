@@ -639,6 +639,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div id="verifyFields" style="display:none">
 <label class="field"><span>EMAIL VERIFICATION CODE</span><input id="token" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter code from email"></label>
 <button class="btn primary wide" id="verifyBtn">Verify account</button>
+ <button class="btn wide" id="resendVerify" style="margin-top:8px">Resend verification email</button>
 </div>
 <div id="recoveryFields" style="display:none">
 <label class="field"><span>NEW PASSWORD</span><input id="newPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"></label>
@@ -785,6 +786,18 @@ $('submitAuth').disabled=false;
 }
 };
 
+$('resendVerify').onclick=async()=>{
+ if(!pendingEmail)return message('Create your account first.');
+ $('resendVerify').disabled=true;
+ message('Sending a new verification email…');
+ try{
+ const {error}=await db.auth.resend({type:'signup',email:pendingEmail,options:{emailRedirectTo:window.location.origin+window.location.pathname}});
+ if(error)throw error;
+ message('A new verification email has been sent to '+pendingEmail+'.');
+ }catch(e){message(e.message||'Could not resend the verification email.');}
+ finally{$('resendVerify').disabled=false;}
+};
+
 $('verifyBtn').onclick=async()=>{
 let token=$('token').value.trim();
 if(!token)return message('Enter the code from your email.');
@@ -840,6 +853,9 @@ showLoggedOut();
 setMode('login');
 message('Signed out.');
 };
+
+const authError=new URLSearchParams(window.location.search).get('error_description');
+if(authError){openAuth();message(decodeURIComponent(authError.replace(/\+/g,' ')));}
 
 db.auth.onAuthStateChange((event,session)=>{
 if(event==='PASSWORD_RECOVERY'){
