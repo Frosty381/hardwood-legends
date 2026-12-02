@@ -855,7 +855,7 @@ message('Signed out.');
 };
 
 const authError=new URLSearchParams(window.location.search).get('error_description');
-if(authError){openAuth();message(decodeURIComponent(authError.replace(/\+/g,' ')));}
+if(authError){openAuth();message(authError);}
 
 db.auth.onAuthStateChange((event,session)=>{
 if(event==='PASSWORD_RECOVERY'){
