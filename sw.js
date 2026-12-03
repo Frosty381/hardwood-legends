@@ -1,15 +1,16 @@
-/* CYBER offline shell — resilient startup */
-const CACHE_NAME='cyber-app-v4';
+/* CYBER offline shell — resilient startup without hijacking game pages */
+const CACHE_NAME='cyber-app-v5';
 const APP_SHELL=[
  '/hardwood-legends/index.html',
  '/hardwood-legends/manifest.webmanifest',
  '/hardwood-legends/cyber-icon.svg'
 ];
+const HOME_PATHS=['/hardwood-legends/','/hardwood-legends/index.html'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(CACHE_NAME);
   await Promise.allSettled(APP_SHELL.map(async url=>{
-   try{const response=await fetch(url,{cache:'reload'});if(response.ok)await cache.put(url,response);}catch(error){/* Network may be unavailable during install. */ }
+   try{const response=await fetch(url,{cache:'reload'});if(response.ok)await cache.put(url,response);}catch(error){/* Offline install is allowed. */}
   }));
   await self.skipWaiting();
  })());
@@ -26,15 +27,15 @@ self.addEventListener('fetch',event=>{
  if(request.method!=='GET')return;
  const url=new URL(request.url);
  if(url.origin!==self.location.origin)return;
- if(request.mode==='navigate'){
+ /* Only the CYBER homepage gets the app-shell fallback. Never rewrite game URLs to index.html. */
+ if(request.mode==='navigate'&&HOME_PATHS.includes(url.pathname)){
+  const network=fetch(request).then(async response=>{
+   if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put('/hardwood-legends/index.html',response.clone());}
+   return response;
+  }).catch(()=>null);
   event.respondWith((async()=>{
-   const cache=await caches.open(CACHE_NAME);
-   const cached=await cache.match('/hardwood-legends/index.html');
-   const network=fetch(request).then(async response=>{
-    if(response&&response.ok){await cache.put('/hardwood-legends/index.html',response.clone());}
-    return response;
-   }).catch(()=>null);
-   if(cached){event.waitUntil(network.then(()=>undefined));return cached;}
+   const cached=await caches.match('/hardwood-legends/index.html');
+   if(cached){network.catch(()=>{});return cached;}
    const response=await network;
    return response||new Response('CYBER is temporarily unavailable. Check your connection and refresh.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
   })());
