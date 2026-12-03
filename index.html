@@ -373,6 +373,9 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 body.cyber-focus-mode .hero-motion-layer,body.cyber-focus-mode .hero-showcase,body.cyber-focus-mode .game-reel{opacity:.12!important}body.cyber-focus-mode .hero{min-height:470px}body.cyber-reduced-motion *,body.cyber-reduced-motion *:before,body.cyber-reduced-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(max-width:900px){.upgrade-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.quickbar-inner{align-items:flex-start}.quickbar-actions{width:100%}.quick-action{flex:1}.upgrade-grid{grid-template-columns:repeat(2,1fr)}.upgrade-head{display:block}.upgrade-head p{margin-top:8px}}
 
+
+/* CYBER hotfix: never leave the library or HQ hidden if scroll observers fail */
+html.motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important;visibility:visible!important}
 </style>
 </head>
 <body>
