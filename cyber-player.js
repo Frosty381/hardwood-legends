@@ -91,7 +91,9 @@ window.CYBER={
  loadGameData:gameId=>JSON.parse(JSON.stringify(data.gameData[gameId]||{})),
  addXP:amount=>{data.xp=Math.max(0,data.xp+(Number(amount)||0));queueCloudSave();render()},
  recordStat:(name,value)=>{if(!name)return;data.stats[name]=value;queueCloudSave()},
- sync:()=>pushCloud()
+ sync:()=>pushCloud(),
+ getAuthSession:async()=>{if(!client)throw new Error('CYBER account is still connecting');const {data:d,error}=await client.auth.getSession();if(error)throw error;return d.session||null},
+ onAuthStateChange:callback=>{if(!client)throw new Error('CYBER account is still connecting');return client.auth.onAuthStateChange((_event,session)=>callback(session?.user||null))}
 };
 buildWidget();render();uiReady=true;pending.splice(0).forEach(toast);
 ensureSupabase().then(async()=>{const {data:d}=await client.auth.getSession();if(d.session){user=d.session.user;await pullCloud()}client.auth.onAuthStateChange((_event,session)=>{if(session?.user){user=session.user;pullCloud()}else{user=null;cloudReady=false;render()}});render()}).catch(e=>{console.warn('CYBER account service unavailable:',e);toast('Account service unavailable. Local save still works.')});
