@@ -361,6 +361,18 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media(max-width:650px){.cyber-hq{padding:48px 0}.hq-topline{align-items:start;flex-direction:column}.hq-grid{grid-template-columns:1fr}.hq-player{grid-column:auto}.hq-recent{grid-template-columns:1fr}.hq-feature-art{min-height:190px}.hq-panel{padding:17px}}
 @media(prefers-reduced-motion:reduce){.hq-live i,.hq-feature-orbit,.hq-toast{animation:none}}
 
+
+/* CYBER 2.0 — command deck upgrade */
+.cyber-quickbar{position:relative;z-index:3;padding:17px 0;background:linear-gradient(90deg,#111426,#17152b 52%,#101b2a);border-bottom:1px solid #ffffff1c}
+.quickbar-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.quickbar-status{display:flex;align-items:center;gap:12px;color:#aab6ce;font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.quickbar-status b{color:#70efff;font-size:12px}.quickbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.quick-action{border:1px solid #ffffff24;background:#ffffff08;color:#edf3ff;border-radius:8px;padding:10px 13px;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;transition:.2s}.quick-action:hover{border-color:#6eeaff99;background:#55d8ff12;transform:translateY(-2px)}.quick-action.hot{background:linear-gradient(110deg,#8e63ee,#4a70d9);border-color:transparent}
+.cyber-upgrade{padding:34px 0 40px;background:linear-gradient(180deg,#0c1020,#0a0c16);border-bottom:1px solid #ffffff14}.upgrade-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:17px}.upgrade-head h2{font:900 34px/.95 "Barlow Condensed";margin:6px 0 0;text-transform:uppercase}.upgrade-head p{margin:0;color:#8e9ab2;font-size:10px;line-height:1.6}.upgrade-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.upgrade-item{min-height:83px;padding:13px;border:1px solid #ffffff16;border-radius:10px;background:linear-gradient(145deg,#171c2d,#10131f);transition:.2s}.upgrade-item:hover{transform:translateY(-3px);border-color:#6eeaff66;box-shadow:0 12px 28px #0005}.upgrade-item i{display:block;color:#6deaff;font-style:normal;font-size:17px;margin-bottom:7px}.upgrade-item b{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase}.upgrade-item span{display:block;margin-top:4px;color:#8996af;font-size:9px;line-height:1.4}
+.game-card{position:relative}.cyber-fav{position:absolute;z-index:4;right:12px;top:12px;width:36px;height:36px;border:1px solid #ffffff55;border-radius:50%;background:#080b16cc;color:#d9e2f4;font-size:18px;display:grid;place-items:center;backdrop-filter:blur(10px)}.cyber-fav.active{color:#ff80b5;border-color:#ff80b588;background:#421c37dd}.filter-chip[data-filter="favorites"]{border-color:#ff80b555;color:#ffacd0}.filter-chip[data-filter="favorites"].active{background:#ff80b522;border-color:#ff80b5;color:#ffd4e6}
+#cyberCommand{position:fixed;inset:0;z-index:10020;display:none;align-items:flex-start;justify-content:center;padding:13vh 18px 20px;background:#03050bd9;backdrop-filter:blur(13px)}#cyberCommand.open{display:flex}.command-box{width:min(650px,100%);border:1px solid #65eaff66;border-radius:17px;background:linear-gradient(145deg,#171c2e,#0b0e18);box-shadow:0 35px 110px #000d;overflow:hidden}.command-top{padding:17px 19px;border-bottom:1px solid #ffffff17;color:#6eeaff;font-size:9px;font-weight:900;letter-spacing:.2em}#cyberCommandInput{width:100%;padding:22px 20px;background:transparent;border:0;outline:0;color:#fff;font:600 19px "DM Sans"}.command-results{max-height:48vh;overflow:auto;padding:8px}.command-result{width:100%;display:flex;justify-content:space-between;gap:12px;padding:13px;border:1px solid transparent;border-radius:9px;background:transparent;color:#f4f6ff;text-align:left;font-weight:800;cursor:pointer}.command-result:hover,.command-result:focus{outline:0;background:#55d8ff12;border-color:#55d8ff55}.command-result small{color:#7f8da7;font-size:9px;font-weight:700}.command-foot{padding:12px 18px;border-top:1px solid #ffffff17;color:#7e8ba4;font-size:9px}
+.cyber-toast{position:fixed;z-index:10030;left:50%;bottom:25px;transform:translateX(-50%);padding:12px 17px;border:1px solid #63eaff77;border-radius:10px;background:#101827;color:#9bf2ff;font-size:11px;font-weight:900;box-shadow:0 12px 40px #0009}
+body.cyber-focus-mode .hero-motion-layer,body.cyber-focus-mode .hero-showcase,body.cyber-focus-mode .game-reel{opacity:.12!important}body.cyber-focus-mode .hero{min-height:470px}body.cyber-reduced-motion *,body.cyber-reduced-motion *:before,body.cyber-reduced-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:900px){.upgrade-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:600px){.quickbar-inner{align-items:flex-start}.quickbar-actions{width:100%}.quick-action{flex:1}.upgrade-grid{grid-template-columns:repeat(2,1fr)}.upgrade-head{display:block}.upgrade-head p{margin-top:8px}}
+
 </style>
 </head>
 <body>
@@ -385,16 +397,16 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="wrap">
 <div class="hero-inner">
 <div class="eyebrow">One account. A world of games.</div>
-<h1>Enter your <span>next world.</span></h1>
-<p>Discover games, jump into new worlds and keep your gaming identity in one place. Welcome to CYBER — your home for games.</p>
+<h1>ENTER YOUR <span>NEXT WORLD.</span></h1>
+<p>Your next obsession is one click away. Discover new worlds, build your player identity and keep every adventure connected. This is CYBER. Game on.</p>
 <div class="actions">
 <a class="btn primary" href="#discover">Explore games &nbsp; ↘</a>
 <button class="btn" id="heroAccount">Create free account</button>
 </div>
 <div class="hero-stats">
-<div><b>One profile</b>Your gaming identity</div>
-<div><b>New worlds</b>More games to come</div>
-<div><b>Made to grow</b>One growing library</div>
+<div><b>One profile</b>One connected identity</div>
+<div><b>More worlds</b>Fresh games to discover</div>
+<div><b>Your next level</b>Play. Earn. Repeat.</div>
 </div>
 </div>
 <div class="hero-motion-layer" aria-hidden="true">
@@ -418,12 +430,17 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 </div>
 </div>
 </section>
-
-
-
-
+<section class="cyber-quickbar" aria-label="CYBER quick actions"><div class="wrap quickbar-inner">
+<div class="quickbar-status"><span>✦ PLAYER NETWORK</span><b id="cyberGreeting">WELCOME BACK, PLAYER</b><span id="cyberStreak">0 DAY STREAK</span></div>
+<div class="quickbar-actions"><button class="quick-action hot" id="cyberCommandOpen">⌘ QUICK JUMP</button><button class="quick-action" id="cyberContinue">▶ CONTINUE</button><button class="quick-action" id="cyberRandom">⤨ RANDOM DROP</button><button class="quick-action" id="cyberShare">↗ SHARE CYBER</button><button class="quick-action" id="cyberFocus">◉ FOCUS MODE</button></div>
+</div></section>
+<section class="cyber-upgrade" id="cyber-upgrade"><div class="wrap">
+<div class="upgrade-head"><div><span class="kicker">PLATFORM UPDATE 2.0 · 03 DEC 2026</span><h2>THE CYBER SYSTEMS UPGRADE</h2></div><p>More ways to discover, save, launch and personalise your next session.</p></div>
+<div class="upgrade-grid">
+<div class="upgrade-item"><i>⌘</i><b>Quick jump</b><span>Search and launch from one command bar</span></div><div class="upgrade-item"><i>♡</i><b>Game vault</b><span>Save favourites across visits on this device</span></div><div class="upgrade-item"><i>⤨</i><b>Random drop</b><span>Let CYBER pick your next game</span></div><div class="upgrade-item"><i>▶</i><b>Continue playing</b><span>Jump back into your latest game</span></div><div class="upgrade-item"><i>✦</i><b>Daily login XP</b><span>Collect a daily XP reward</span></div><div class="upgrade-item"><i>🔥</i><b>Login streak</b><span>Track consecutive days on CYBER</span></div><div class="upgrade-item"><i>↗</i><b>Share the portal</b><span>Send CYBER to your friends</span></div><div class="upgrade-item"><i>⌨</i><b>Keyboard controls</b><span>Quick shortcuts for desktop players</span></div><div class="upgrade-item"><i>◉</i><b>Focus mode</b><span>Quiet the visuals for a cleaner session</span></div><div class="upgrade-item"><i>◌</i><b>Motion control</b><span>Turn animations off whenever you want</span></div>
+</div></div></section>
 <section class="cyber-hq" id="cyber-hq"><div class="wrap">
-<div class="hq-topline"><div><span class="kicker">THE CYBER NETWORK</span><h2>YOUR COMMAND DECK<span> / HQ</span></h2><p>Your next session starts here. Play, explore and earn XP every day.</p></div><div class="hq-live"><i></i> SYSTEM ONLINE</div></div>
+<div class="hq-topline"><div><span class="kicker">THE CYBER NETWORK</span><h2>YOUR COMMAND DECK<span> / HQ</span></h2><p>Your command centre is live. Pick a mission, claim your daily XP and launch your next world.</p></div><div class="hq-live"><i></i> SYSTEM ONLINE</div></div>
 <div class="hq-grid">
 <article class="hq-panel hq-missions"><div class="hq-panel-head"><div><span class="hq-label">DAILY OPERATIONS</span><h3>Today's missions</h3></div><span class="hq-reset">RESETS DAILY</span></div>
 <div class="hq-mission" data-mission="play"><div class="hq-mission-icon">▶</div><div class="hq-mission-copy"><b>Enter a world</b><span>Launch any game from the library</span><small id="hqPlayState">0 / 1 COMPLETE</small></div><strong>+30 XP</strong></div>
@@ -441,10 +458,10 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 <div class="wrap">
 <div class="head">
 <div><div class="kicker">The library</div><h2>Discover games</h2></div>
-<p>Explore the games available on CYBER. This library can grow as new games are added.</p>
+<p>Find your next favourite. Search the vault, pin games you love or let CYBER choose for you.</p>
 </div>
 
-<div class="library-tools"><input class="search-box" id="gameSearch" type="search" placeholder="Search games by name or genre..." aria-label="Search games"><div class="filter-row" id="gameFilters"><button class="filter-chip active" data-filter="all">All games</button><button class="filter-chip" data-filter="action">Action</button><button class="filter-chip" data-filter="sports">Sports</button><button class="filter-chip" data-filter="adventure">Adventure</button><button class="filter-chip" data-filter="arcade">Arcade</button></div></div><div class="game-grid" id="gameGrid">
+<div class="library-tools"><input class="search-box" id="gameSearch" type="search" placeholder="Search games by name or genre... (press / to focus)" aria-label="Search games"><div class="filter-row" id="gameFilters"><button class="filter-chip active" data-filter="all">All games</button><button class="filter-chip" data-filter="action">Action</button><button class="filter-chip" data-filter="sports">Sports</button><button class="filter-chip" data-filter="adventure">Adventure</button><button class="filter-chip" data-filter="arcade">Arcade</button><button class="filter-chip" data-filter="favorites">♡ Favorites</button></div></div><div class="game-grid" id="gameGrid">
 
 <article class="game-card">
 <div class="art sport"><div class="glyph">2K</div></div>
@@ -697,7 +714,7 @@ if(data.session&&!recoveryMode)showUser(data.session.user)
 
 function showUser(u){
 recoveryMode=false;
-try{const v='cyber-release-2026-11-26-1.1';if(localStorage.getItem('cyberSeenRelease')!==v){localStorage.setItem('cyberSeenRelease',v);setTimeout(()=>{window.location.href='updates.html?new=1'},250)}}catch(e){}
+try{const v='cyber-release-2026-12-03-2.0';if(localStorage.getItem('cyberSeenRelease')!==v){localStorage.setItem('cyberSeenRelease',v);setTimeout(()=>{window.location.href='updates.html?new=1'},250)}}catch(e){}
 $('dialog').classList.add('signed');
 $('profile').style.display='block';
 $('recoveryFields').style.display='none';
@@ -876,8 +893,9 @@ loadCommunityGames();
  const search=document.getElementById('gameSearch'),filters=document.getElementById('gameFilters'),grid=document.getElementById('gameGrid'),empty=document.getElementById('noGames');
  if(!search||!filters||!grid)return;
  let active='all';
+ const favKey='cyber_favorites_v1',favs=()=>{try{return new Set(JSON.parse(localStorage.getItem(favKey)||'[]'))}catch(e){return new Set()}};
  const cards=()=>Array.from(grid.querySelectorAll('.game-card'));
- function apply(){const q=search.value.trim().toLowerCase();let shown=0;cards().forEach(card=>{const t=card.innerText.toLowerCase();const cat=active==='all'||t.includes(active)||(active==='arcade'&&(t.includes('running')||t.includes('arcade')));const match=!q||t.includes(q);const visible=cat&&match;card.style.display=visible?'':'none';if(visible)shown++;});empty.style.display=shown?'none':'block';}
+ function apply(){const q=search.value.trim().toLowerCase(),saved=favs();let shown=0;cards().forEach(card=>{const t=card.innerText.toLowerCase(),href=card.querySelector('.game-foot a[href]')?.getAttribute('href');const cat=active==='all'||(active==='favorites'?saved.has(href):t.includes(active)||(active==='arcade'&&(t.includes('running')||t.includes('arcade'))));const match=!q||t.includes(q);const visible=cat&&match;card.style.display=visible?'':'none';if(visible)shown++;});empty.style.display=shown?'none':'block';}
  filters.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;active=b.dataset.filter;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));apply();});
  search.addEventListener('input',apply);
  const refresh=()=>{try{const d=JSON.parse(localStorage.getItem('cyber_player_v2'))||{};const xp=Math.max(0,Number(d.xp)||0);document.getElementById('homeLevel').textContent='LVL '+(Math.floor(xp/250)+1);document.getElementById('homeXP').textContent=xp+' XP';document.getElementById('homeGames').textContent=(Array.isArray(d.games)?d.games.filter(g=>g!=='home').length:0)+' / 8';}catch(e){}};
@@ -962,6 +980,34 @@ document.addEventListener('click',e=>{const launch=e.target.closest('#gameGrid .
 const search=$('gameSearch');if(search)search.addEventListener('input',()=>{if(search.value.trim())complete('search')});
 updateMissions();updatePlayer();updateRecent();feature();window.addEventListener('focus',()=>{state=read();updateMissions();updatePlayer();updateRecent()});window.addEventListener('storage',updatePlayer);setInterval(updatePlayer,4000);
 })();</script>
+<div id="cyberCommand" role="dialog" aria-modal="true" aria-label="CYBER quick jump"><div class="command-box"><div class="command-top">CYBER QUICK JUMP · SEARCH THE GAME VAULT</div><input id="cyberCommandInput" type="search" placeholder="Type a game name…" autocomplete="off"><div class="command-results" id="cyberCommandResults"></div><div class="command-foot">ENTER TO LAUNCH · ESC TO CLOSE · ⌘K TO OPEN</div></div></div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),grid=$('gameGrid'),search=$('gameSearch');if(!grid)return;
+const favKey='cyber_favorites_v1',recentKey='cyber_hq_recent_v1',streakKey='cyber_daily_streak_v1';
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const toast=m=>{const n=document.createElement('div');n.className='cyber-toast';n.textContent=m;document.body.append(n);setTimeout(()=>n.remove(),2400)};
+const cards=()=>[...grid.querySelectorAll('.game-card')].filter(c=>c.querySelector('.game-foot a[href]')),href=c=>c.querySelector('.game-foot a[href]')?.getAttribute('href')||'',name=c=>c.querySelector('h3')?.textContent.trim()||'CYBER GAME',favs=()=>new Set(read(favKey,[]));
+function decorate(){const set=favs();cards().forEach(c=>{const art=c.querySelector('.art');if(!art)return;let b=art.querySelector('.cyber-fav');if(!b){b=document.createElement('button');b.type='button';b.className='cyber-fav';art.append(b)}const on=set.has(href(c));b.textContent=on?'♥':'♡';b.classList.toggle('active',on);b.title=on?'Remove from favourites':'Save to favourites';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',String(on))})}
+grid.addEventListener('click',e=>{const b=e.target.closest('.cyber-fav');if(!b)return;e.preventDefault();e.stopPropagation();const c=b.closest('.game-card'),set=favs();set.has(href(c))?set.delete(href(c)):set.add(href(c));write(favKey,[...set]);decorate();if(document.querySelector('[data-filter="favorites"].active'))document.querySelector('[data-filter="favorites"]').click();toast(set.has(href(c))?'SAVED TO YOUR GAME VAULT ♥':'REMOVED FROM YOUR GAME VAULT')});
+new MutationObserver(decorate).observe(grid,{childList:true,subtree:true});decorate();
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let streak=read(streakKey,{last:'',count:0});if(streak.last!==day()){streak.count=streak.last===yday()?Math.max(0,Number(streak.count)||0)+1:1;streak.last=day();write(streakKey,streak);if(window.CYBER?.addXP)window.CYBER.addXP(20);toast('DAILY DROP CLAIMED · +20 XP')}
+if($('cyberStreak'))$('cyberStreak').textContent=(streak.count||1)+' DAY STREAK';if($('cyberGreeting')){const h=new Date().getHours();$('cyberGreeting').textContent=(h<12?'GOOD MORNING':h<18?'GOOD AFTERNOON':'GOOD EVENING')+', PLAYER'}
+const launch=c=>{if(c)location.href=href(c)};
+$('cyberContinue')?.addEventListener('click',()=>{const r=read(recentKey,[]),c=cards().find(x=>href(x)===r[0]?.href);if(c)launch(c);else{location.hash='discover';toast('PLAY A GAME FIRST — YOUR RECENT LIST WILL APPEAR HERE')}});
+$('cyberRandom')?.addEventListener('click',()=>{const pool=cards().filter(c=>c.style.display!=='none'&&!/coming soon/i.test(c.innerText));if(pool.length)launch(pool[Math.floor(Math.random()*pool.length)])});
+$('cyberShare')?.addEventListener('click',async()=>{const d={title:'CYBER — Your Gaming Universe',text:'Jump into CYBER and discover your next game.',url:location.origin+location.pathname};try{if(navigator.share)await navigator.share(d);else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(d.url);toast('CYBER LINK COPIED')}else toast('SHARE THIS LINK: '+d.url)}catch(e){if(e.name!=='AbortError')toast('SHARE NOT AVAILABLE') }});
+$('cyberFocus')?.addEventListener('click',e=>{const on=document.body.classList.toggle('cyber-focus-mode');e.currentTarget.textContent=on?'◉ FOCUS ON':'◉ FOCUS MODE';write('cyber_focus_mode_v1',on);toast(on?'FOCUS MODE ENABLED':'FULL VISUALS RESTORED')});
+if(read('cyber_focus_mode_v1',false))document.body.classList.add('cyber-focus-mode');
+let reduced=read('cyber_reduced_motion_v1',false);document.body.classList.toggle('cyber-reduced-motion',reduced);const motion=document.createElement('button');motion.className='quick-action';motion.textContent=reduced?'◌ MOTION OFF':'◌ MOTION ON';$('cyberFocus')?.parentElement?.append(motion);motion.addEventListener('click',()=>{reduced=!reduced;document.body.classList.toggle('cyber-reduced-motion',reduced);write('cyber_reduced_motion_v1',reduced);motion.textContent=reduced?'◌ MOTION OFF':'◌ MOTION ON';toast(reduced?'MOTION REDUCED':'MOTION RESTORED')});
+const modal=$('cyberCommand'),input=$('cyberCommandInput'),results=$('cyberCommandResults'),close=()=>modal?.classList.remove('open');
+function render(){if(!results)return;const q=input.value.trim().toLowerCase();results.replaceChildren();const list=cards().filter(c=>!q||name(c).toLowerCase().includes(q)||c.innerText.toLowerCase().includes(q)).slice(0,10);list.forEach(c=>{const b=document.createElement('button');b.className='command-result';const t=document.createElement('span');t.textContent=name(c);const sm=document.createElement('small');sm.textContent='ENTER ↗';b.append(t,sm);b.onclick=()=>launch(c);results.append(b)});if(!list.length){const p=document.createElement('p');p.className='hq-empty';p.textContent='No games found. Try another search.';results.append(p)}}
+function open(){if(!modal)return;modal.classList.add('open');input.value='';render();setTimeout(()=>input.focus(),20)}
+$('cyberCommandOpen')?.addEventListener('click',open);input?.addEventListener('input',render);input?.addEventListener('keydown',e=>{if(e.key==='Enter')results.querySelector('button')?.click()});modal?.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(e.key==='Escape')close();if(e.key==='/'&&!/input|textarea/i.test(document.activeElement?.tagName||'')){e.preventDefault();search?.focus()}if(e.altKey&&e.key.toLowerCase()==='r')$('cyberRandom')?.click();if(e.altKey&&e.key.toLowerCase()==='f')$('cyberFocus')?.click()});
+})();
+</script>
 <div class="install-hint" id="cyber-install-hint" role="status" hidden></div>
 <script>
 (()=> {
