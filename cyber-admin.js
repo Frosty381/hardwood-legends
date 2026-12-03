@@ -1,7 +1,7 @@
 /* CYBER ADMIN SAVE TOOLS — visible only to the verified owner account */
 (()=>{'use strict';
 const ADMIN='inasi01@s.tatachila.sa.edu.au';
-const URL='https://izixnrbnmqurmmwyxefu.supabase.co';
+const URL='https://izixnrbnmqurmmywxefu.supabase.co';
 const KEY='sb_publishable_At7uz5tej6TPjrpOlh26Hw__uZ3zece';
 const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function mount(user){
