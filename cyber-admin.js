@@ -61,8 +61,9 @@ function boot(){
  const connect=()=>{
   if(hooked||!window.CYBER?.getAuthSession||!window.CYBER?.onAuthStateChange)return false;
   hooked=true;
-  window.CYBER.getAuthSession().then(session=>{if(session?.user)mount(session.user);else mountLocked(null)}).catch(()=>mountLocked(null));
-  window.CYBER.onAuthStateChange(user=>{if(user)mount(user);else{document.getElementById('cyberAdminToggle')?.remove();document.getElementById('cyberAdminPanel')?.remove();mountLocked(null)}});
+  Promise.all([window.CYBER.getAuthSession(),window.CYBER.onAuthStateChange(user=>{if(user)mount(user);else{document.getElementById('cyberAdminToggle')?.remove();document.getElementById('cyberAdminPanel')?.remove();mountLocked(null)}})])
+   .then(([session])=>{if(session?.user)mount(session.user);else mountLocked(null)})
+   .catch(error=>{console.warn('CYBER admin auth check failed:',error);hooked=false;mountLocked(null)});
   return true;
  };
  if(connect())return;
