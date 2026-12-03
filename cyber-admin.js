@@ -57,9 +57,16 @@ function mount(user){
 }
 function boot(){
  mountLocked(null);
- const go=()=>{if(!window.supabase?.createClient)return false;try{const c=window.supabase.createClient(URL,KEY);c.auth.getSession().then(({data,error})=>{if(!error&&data.session)mount(data.session.user)});c.auth.onAuthStateChange((_e,s)=>{if(s?.user)mount(s.user);else{document.getElementById('cyberAdminToggle')?.remove();document.getElementById('cyberAdminPanel')?.remove()}});return true}catch(e){return false}};
- if(go())return;
- const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=go;document.head.appendChild(s);
+ let hooked=false;
+ const connect=()=>{
+  if(hooked||!window.CYBER?.getAuthSession||!window.CYBER?.onAuthStateChange)return false;
+  hooked=true;
+  window.CYBER.getAuthSession().then(session=>{if(session?.user)mount(session.user);else mountLocked(null)}).catch(()=>mountLocked(null));
+  window.CYBER.onAuthStateChange(user=>{if(user)mount(user);else{document.getElementById('cyberAdminToggle')?.remove();document.getElementById('cyberAdminPanel')?.remove();mountLocked(null)}});
+  return true;
+ };
+ if(connect())return;
+ let tries=0;const timer=setInterval(()=>{tries++;if(connect()||tries>=80)clearInterval(timer)},250);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
