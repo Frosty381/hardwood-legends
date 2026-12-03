@@ -4,8 +4,22 @@ const ADMIN='inasi01@s.tatachila.sa.edu.au';
 const URL='https://izixnrbnmqurmmywxefu.supabase.co';
 const KEY='sb_publishable_At7uz5tej6TPjrpOlh26Hw__uZ3zece';
 const h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mountLocked(user){
+ if(document.getElementById('cyberAdminToggle'))return;
+ const style=document.createElement('style');
+ style.textContent=`
+ #cyberAdminToggle{position:fixed;z-index:2147483646;left:16px;top:16px;border:1px solid #9d72ff;background:#171326;color:#fff;padding:11px 15px;border-radius:12px;font:700 13px system-ui;box-shadow:0 8px 28px #0008;cursor:pointer}
+ #cyberAdminPanel{position:fixed;z-index:2147483647;left:16px;top:68px;width:min(360px,calc(100vw - 32px));background:#10131d;color:#f4f5ff;border:1px solid #8b65ee;border-radius:16px;padding:16px;box-shadow:0 18px 60px #000b;font:13px system-ui}
+ #cyberAdminPanel[hidden]{display:none}`;
+ const toggle=document.createElement('button');toggle.id='cyberAdminToggle';toggle.textContent='⚡ ADMIN TOOLS';
+ const panel=document.createElement('section');panel.id='cyberAdminPanel';panel.hidden=true;
+ const email=user&&user.email?String(user.email):'No CYBER account is currently signed in';
+ panel.innerHTML='<b>CYBER Admin Access</b><p style="line-height:1.5;color:#c4c8d4">Current account: '+h(email)+'.</p><p style="line-height:1.5;color:#c4c8d4">Sign in to CYBER using the verified admin account to unlock the admin controls.</p>';
+ document.body.append(toggle,panel);
+ toggle.onclick=()=>{panel.hidden=!panel.hidden};
+}
 function mount(user){
- if(!user||String(user.email||'').toLowerCase()!==ADMIN)return;
+ if(!user||String(user.email||'').toLowerCase()!==ADMIN){mountLocked(user);return;}
  if(document.getElementById('cyberAdminToggle'))return;
  const style=document.createElement('style');style.textContent=`
  #cyberAdminToggle{position:fixed;z-index:999998;left:16px;top:16px;border:1px solid #9d72ff;background:#171326;color:#fff;padding:11px 15px;border-radius:12px;font:700 13px system-ui;box-shadow:0 8px 28px #0008;cursor:pointer}
