@@ -22,7 +22,7 @@
 </div>
 <section class="panel"><h2>Creator studio · make a world</h2><form class="creator" id="creatorForm"><input id="worldName" maxlength="32" placeholder="Your world name" required><input id="worldDesc" maxlength="100" placeholder="What is your world about?" required><button class="btn primary">Create world</button></form><div class="created" id="createdWorlds"></div><div class="status" id="creatorStatus"></div><p class="note">Created worlds are saved locally on this device for now. Publishing to a shared CYBER library requires a secure server-side publishing service and moderation.</p></section>
 </main><footer><div class="wrap">CYBER WORLDS · Original CYBER prototype · Not affiliated with Roblox</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id),store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}};
