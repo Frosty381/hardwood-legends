@@ -676,6 +676,7 @@ html.motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important
 <a class="btn primary wide" href="social.html" style="display:block;text-align:center">Friends &amp; Chat</a>
 <a class="btn wide" href="submit-game.html" style="display:block;text-align:center">Submit a game</a>
 <a class="btn wide" id="submissionAdminLink" href="game-submissions.html" style="display:none;text-align:center">Review game submissions</a>
+<a class="btn wide" id="cyberAccountsAdminLink" href="cyber-accounts.html" style="display:none;text-align:center">Manage accounts &amp; roles</a>
 <a class="btn wide" href="updates.html" style="display:block;text-align:center">View update logs</a>
 <button class="btn wide" id="signout">Sign out</button>
 </div>
@@ -729,6 +730,8 @@ $('verifyFields').style.display='none';
 $('authFields').style.display='none';
 $('profileEmail').textContent=u.email||'';
 $('submissionAdminLink').style.display=(String(u.email||'').toLowerCase()==='inasi01@s.tatachilla.sa.edu.au')?'block':'none';
+$('cyberAccountsAdminLink').style.display='none';
+db.rpc('cyber_current_staff_role').then(({data,error})=>{if(!error&&['owner','administrator'].includes(data)&&$('profileEmail').textContent===String(u.email||''))$('cyberAccountsAdminLink').style.display='block';}).catch(()=>{});
 $('accountBtn').textContent='My account';
 $('modalTitle').textContent='Your account';
 $('modalDesc').textContent='You are signed in to CYBER.';
