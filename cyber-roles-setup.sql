@@ -16,7 +16,7 @@ as $$
 declare v_email text; v_role text;
 begin
   select lower(email) into v_email from auth.users where id = auth.uid();
-  if v_email = 'inasi01@s.tatachila.sa.edu.au' then return 'owner'; end if;
+  if v_email = 'inasi01@s.tatachilla.sa.edu.au' then return 'owner'; end if;
   select role into v_role from public.cyber_staff_roles where user_id = auth.uid();
   return coalesce(v_role, 'player');
 end; $$;
@@ -35,7 +35,7 @@ begin
   if v_actor not in ('owner','administrator') then raise exception 'Administrator access required.'; end if;
   return query
     select u.id, u.email::text, u.created_at, u.email_confirmed_at,
-      case when lower(coalesce(u.email,'')) = 'inasi01@s.tatachila.sa.edu.au' then 'owner'
+      case when lower(coalesce(u.email,'')) = 'inasi01@s.tatachilla.sa.edu.au' then 'owner'
            else coalesce(r.role,'player') end
     from auth.users u left join public.cyber_staff_roles r on r.user_id=u.id
     order by u.created_at desc;
@@ -54,7 +54,7 @@ begin
   if p_role not in ('player','owner','administrator','editor','developer') then raise exception 'Invalid role.'; end if;
   select lower(email) into v_target_email from auth.users where id=p_user_id;
   if v_target_email is null then raise exception 'Account not found.'; end if;
-  if v_target_email = 'inasi01@s.tatachila.sa.edu.au' and p_role <> 'owner' then raise exception 'The primary owner cannot be demoted.'; end if;
+  if v_target_email = 'inasi01@s.tatachilla.sa.edu.au' and p_role <> 'owner' then raise exception 'The primary owner cannot be demoted.'; end if;
   if v_actor = 'administrator' then
     if p_role not in ('player','editor','developer') then raise exception 'Administrators can only assign Player, Editor or Developer.'; end if;
     if exists(select 1 from public.cyber_staff_roles where user_id=p_user_id and role in ('owner','administrator')) then
