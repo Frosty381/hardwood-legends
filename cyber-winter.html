@@ -28,7 +28,7 @@ button{font:800 11px "DM Sans";letter-spacing:.08em;text-transform:uppercase;cur
 <section class="hero"><div class="eyebrow">LIMITED SEASONAL EVENT · DECEMBER</div><h1>WINTER<br>WONDERLAND</h1><p>Open a mystery present every day, collect Cyber Coins, and customise your CYBER identity with seasonal cosmetics. Sometimes the present contains coal. That's the risk. 🎅</p><div class="wallet"><span>🪙 <b id="coins">—</b> CYBER COINS</span><span>🪨 <b id="coal">—</b> COAL</span></div></section>
 <main class="wrap">
 <div class="notice" id="accountNotice">Checking your CYBER account…</div>
-<div class="section-head"><h2>🎁 Daily Mystery Present</h2><p>One server-verified present per day · UTC reset</p></div>
+<div class="section-head"><h2>🎁 Daily Mystery Present</h2><p>One server-verified present per day · Melbourne daily reset</p></div>
 <section class="gift"><div class="gift-art" id="giftArt">🎁</div><div class="gift-copy"><h3 id="giftTitle">YOUR PRESENT IS WAITING</h3><p>Every day you can open one mystery gift. Most gifts contain 25–150 Cyber Coins. There's an 18% chance of getting one piece of coal instead. No streak pressure — come back when you can.</p><button id="claim" disabled>OPEN TODAY'S PRESENT</button><div class="status" id="giftStatus"></div></div></section>
 <div class="section-head"><h2>🛍️ The Cosmetics Vault</h2><p>Permanent unlocks on your CYBER account</p></div>
 <section class="shop" id="shop"></section>
@@ -43,31 +43,79 @@ button{font:800 11px "DM Sans";letter-spacing:.08em;text-transform:uppercase;cur
 <script>
 (()=>{'use strict';
 const URL='https://izixnrbnmqurmmywxefu.supabase.co',KEY='sb_publishable_At7uz5tej6TPjrpOlh26Hw__uZ3zece';
-const $=id=>document.getElementById(id);
-const items=[
-{id:'avatar-snowflake',name:'Snowflake Avatar',type:'Profile picture',emoji:'❄️',price:120,desc:'A crisp icy profile icon.'},
-{id:'avatar-neon-santa',name:'Neon Santa',type:'Profile picture',emoji:'🎅',price:300,desc:'Santa, but CYBER-fied.'},
-{id:'banner-aurora',name:'Aurora Banner',type:'Profile banner',emoji:'🌌',price:250,desc:'Northern lights across your profile.'},
-{id:'banner-winter-night',name:'Winter Night',type:'Profile banner',emoji:'🌙',price:400,desc:'A snowy midnight skyline.'},
-{id:'icon-frost',name:'Frost Icon',type:'Player icon',emoji:'🧊',price:100,desc:'A frozen badge for your identity.'},
-{id:'icon-giftbox',name:'Giftbox Icon',type:'Player icon',emoji:'🎁',price:100,desc:'A little seasonal surprise.'},
-{id:'frame-ice',name:'Ice Frame',type:'Avatar frame',emoji:'💠',price:500,desc:'An icy border for your profile.'},
-{id:'effect-snowfall',name:'Snowfall Effect',type:'Profile effect',emoji:'🌨️',price:650,desc:'A snowfall effect for your player card.'}
+const $=id=>document.getElementById(id),db=window.supabase.createClient(URL,KEY);
+let session=null,owned=new Set(),catalog=[];
+const fallback=[
+{id:'avatar-frost',name:'Frostbyte Avatar',description:'A winter-blue profile icon.',slot:'avatar',price:100,emoji:'🧑‍🚀'},
+{id:'avatar-neon-snow',name:'Neon Snow Avatar',description:'A glowing snowflake profile icon.',slot:'avatar',price:250,emoji:'❄️'},
+{id:'banner-winter-grid',name:'Winter Grid',description:'A frosty neon profile banner.',slot:'banner',price:300,emoji:'🌌'},
+{id:'banner-purple-night',name:'Purple Night',description:'A deep-purple winter skyline banner.',slot:'banner',price:450,emoji:'🌙'},
+{id:'frame-ice',name:'Ice Frame',description:'An icy border for your profile.',slot:'frame',price:400,emoji:'💠'},
+{id:'frame-holo',name:'Holographic Frame',description:'A holographic profile border.',slot:'frame',price:900,emoji:'✨'},
+{id:'title-snowrunner',name:'Snowrunner',description:'A winter player title.',slot:'title',price:350,emoji:'🏷️'},
+{id:'effect-frost-glow',name:'Frost Glow',description:'A cool glow around your profile identity.',slot:'effect',price:800,emoji:'🌨️'}
 ];
-let db=null,session=null,owned=new Set();
-function status(s){$('giftStatus').textContent=s}
-function renderItems(){const host=$('shop');host.innerHTML='';items.forEach(item=>{const card=document.createElement('article');card.className='item';const emoji=document.createElement('div');emoji.className='emoji';emoji.textContent=item.emoji;const h=document.createElement('h3');h.textContent=item.name;const p=document.createElement('p');p.textContent=item.type+' · '+item.desc;const price=document.createElement('div');price.className='price';price.textContent='🪙 '+item.price;const b=document.createElement('button');b.textContent=owned.has(item.id)?'OWNED':'BUY COSMETIC';b.disabled=!session||owned.has(item.id);b.onclick=()=>buy(item);card.append(emoji,h,p,price,b);host.append(card)})}
-async function refresh(){if(!session){$('accountNotice').textContent='Sign in to your CYBER account on the homepage, then return here. Your coins and presents are saved to your account.';$('claim').disabled=true;$('coins').textContent='Sign in';$('coal').textContent='—';renderItems();return}
- const {data,error}=await db.rpc('cyber_coin_balance');if(error){$('accountNotice').textContent='Wallet database setup is still needed. Run cyber-winter-setup.sql in your Supabase SQL Editor. '+error.message;$('claim').disabled=true;renderItems();return}
- const w=data?.[0]||{balance:0,coal:0};$('coins').textContent=Number(w.balance).toLocaleString();$('coal').textContent=Number(w.coal).toLocaleString();$('accountNotice').textContent='Signed in · Your Cyber Coins are stored securely on your CYBER account.';const giftState=await db.rpc('cyber_winter_gift_status');const alreadyClaimed=!giftState.error&&giftState.data===true;$('claim').disabled=alreadyClaimed;$('claim').textContent=alreadyClaimed?'PRESENT ALREADY OPENED TODAY':'OPEN TODAY\'S PRESENT';if(alreadyClaimed){$('giftTitle').textContent='SEE YOU TOMORROW';status('You have already opened today’s present. The next one arrives after the daily reset.');}
- const res=await db.rpc('cyber_my_cosmetics');if(!res.error)owned=new Set((res.data||[]).map(x=>x.cosmetic_id));
- $('owned').textContent=owned.size?items.filter(x=>owned.has(x.id)).map(x=>x.emoji+' '+x.name+' — '+x.type).join(' · '):'No cosmetics unlocked yet. Visit the vault above to grab your first one.';
- renderItems();
+const say=(id,msg)=>$(id).textContent=msg;
+const todayMelbourne=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Melbourne',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+async function refresh(){
+ if(!session){say('accountNotice','Sign in to your CYBER account on the homepage, then return here and refresh. Your coins and presents are saved to your account.');$('claim').disabled=true;$('coins').textContent='Sign in';$('coal').textContent='—';render();return;}
+ const {data:wallet,error}=await db.rpc('cyber_get_wallet');
+ if(error){say('accountNotice','Wallet error: '+error.message);$('claim').disabled=true;return;}
+ const w=Array.isArray(wallet)?wallet[0]:wallet;$('coins').textContent=Number(w?.balance||0).toLocaleString();
+ const {data:gifts}=await db.from('cyber_daily_gifts').select('reward_type').eq('user_id',session.user.id).eq('reward_type','coal');
+ $('coal').textContent=String((gifts||[]).length);
+ const {data:todayGift,error:giftError}=await db.from('cyber_daily_gifts').select('claim_date').eq('user_id',session.user.id).eq('claim_date',todayMelbourne()).maybeSingle();
+ const claimed=!giftError&&!!todayGift;$('claim').disabled=claimed;$('claim').textContent=claimed?'PRESENT ALREADY OPENED TODAY':"OPEN TODAY'S PRESENT";
+ if(claimed){$('giftTitle').textContent='SEE YOU TOMORROW';say('giftStatus','You have already opened today’s present. Come back tomorrow.');}
+ say('accountNotice','Signed in · Your CYBER Coins and cosmetics are saved securely to your account.');
+ const {data:inventory}=await db.from('cyber_inventory').select('cosmetic_id').eq('user_id',session.user.id);
+ owned=new Set((inventory||[]).map(x=>x.cosmetic_id));render();
 }
-async function claim(){if(!session)return status('Sign in on the CYBER homepage first.');$('claim').disabled=true;status('Opening your present…');const {data,error}=await db.rpc('cyber_claim_winter_gift');if(error){status(error.message);$('claim').disabled=false;return}const r=data?.[0];if(!r){status('No gift result returned. Try again.');$('claim').disabled=false;return}if(r.reward_type==='coal'){$('giftArt').textContent='🪨';$('giftTitle').textContent='OOF… YOU GOT COAL';status('Unlucky! You found coal today. Better luck with tomorrow’s present.');}else{$('giftArt').textContent='✨🪙✨';$('giftTitle').textContent='YOU GOT CYBER COINS!';status('You found '+r.reward_amount+' Cyber Coins. Nice pull!');}await refresh();$('claim').disabled=true}
-async function buy(item){if(!session)return;const b=[...document.querySelectorAll('.item button')].find(x=>x.textContent==='BUY COSMETIC');if(b)b.disabled=true;const {data,error}=await db.rpc('cyber_buy_cosmetic',{p_cosmetic_id:item.id});if(error){status(error.message);if(b)b.disabled=false;return}owned.add(item.id);status('Unlocked '+item.name+'!');await refresh()}
-$('claim').addEventListener('click',claim);renderItems();
-if(!window.supabase?.createClient){$('accountNotice').textContent='Account service could not load. Refresh the page or return to CYBER homepage.';return}
-db=window.supabase.createClient(URL,KEY);db.auth.getSession().then(async({data})=>{session=data.session;await refresh()});db.auth.onAuthStateChange(async(_event,s)=>{session=s;await refresh()});
+function render(){
+ const host=$('shop');host.replaceChildren();
+ (catalog.length?catalog:fallback).forEach(item=>{
+  const card=document.createElement('article');card.className='item';
+  const emoji=document.createElement('div');emoji.className='emoji';emoji.textContent=item.emoji||({avatar:'🧑‍🚀',banner:'🌌',frame:'💠',title:'🏷️',effect:'✨'}[item.slot]||'✨');
+  const h=document.createElement('h3');h.textContent=item.name;
+  const p=document.createElement('p');p.textContent=(item.slot||'cosmetic')+' · '+(item.description||'CYBER cosmetic');
+  const price=document.createElement('div');price.className='price';price.textContent='🪙 '+Number(item.price).toLocaleString();
+  const b=document.createElement('button');b.textContent=owned.has(item.id)?'OWNED':'BUY COSMETIC';b.disabled=!session||owned.has(item.id);b.addEventListener('click',()=>buy(item,b));
+  card.append(emoji,h,p,price,b);host.append(card);
+ });
+}
+async function loadCatalog(){
+ const {data,error}=await db.from('cyber_cosmetics').select('id,name,description,slot,price').eq('active',true).order('price');
+ if(error){say('giftStatus','Shop database: '+error.message);catalog=fallback;}else{const em={ 'avatar-frost':'🧑‍🚀','avatar-neon-snow':'❄️','banner-winter-grid':'🌌','banner-purple-night':'🌙','frame-ice':'💠','frame-holo':'✨','title-snowrunner':'🏷️','effect-frost-glow':'🌨️'};catalog=(data||[]).map(x=>({...x,emoji:em[x.id]||'✨'}));}
+ render();
+}
+async function claim(){
+ if(!session){say('giftStatus','Sign in on the CYBER homepage first.');return;}
+ $('claim').disabled=true;say('giftStatus','Opening your present…');
+ const {data,error}=await db.rpc('cyber_claim_daily_gift');
+ if(error){say('giftStatus',error.message);$('claim').disabled=false;return;}
+ if(!data.claimed){say('giftStatus',data.message||'You already claimed today.');return;}
+ if(data.reward_type==='coal'){$('giftArt').textContent='🪨';$('giftTitle').textContent='OOF… YOU GOT COAL';say('giftStatus',data.message);}
+ else{$('giftArt').textContent='✨🪙✨';$('giftTitle').textContent='YOU GOT CYBER COINS!';say('giftStatus',data.message);}
+ await refresh();$('claim').disabled=true;
+}
+async function buy(item,button){
+ button.disabled=true;say('giftStatus','Purchasing '+item.name+'…');
+ const {data,error}=await db.rpc('cyber_buy_cosmetic',{p_cosmetic_id:item.id});
+ if(error){say('giftStatus',error.message);button.disabled=false;return;}
+ if(!data.success){say('giftStatus',data.message||'Purchase not completed.');button.disabled=false;return;}
+ owned.add(item.id);
+ const {error:equipError}=await db.rpc('cyber_equip_cosmetic',{p_cosmetic_id:item.id});
+ say('giftStatus',equipError?'Purchased '+item.name+'. Equip error: '+equipError.message:'Purchased and equipped '+item.name+'!');
+ await refresh();
+}
+$('claim').addEventListener('click',claim);
+async function init(){
+ const {data,error}=await db.auth.getSession();
+ if(error){say('accountNotice',error.message);return;}
+ session=data.session;
+ await loadCatalog();await refresh();
+}
+db.auth.onAuthStateChange((_event,s)=>{session=s;refresh()});
+init();
 })();
 </script></body></html>
