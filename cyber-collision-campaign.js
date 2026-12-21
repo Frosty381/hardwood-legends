@@ -7,7 +7,7 @@ function setup(){if(get('ccLive'))return;const css='#ccLive{display:none;positio
 const st=document.createElement('style');st.textContent=css;document.head.append(st);root=document.createElement('div');root.id='ccLive';root.innerHTML='<div class="ccbox"><div id="ccBody"></div></div>';document.body.append(root)}
 function show(html){setup();get('ccBody').innerHTML=html;root.classList.add('open')}
 function close(){root.classList.remove('open')}
-function start(){const pool=games();if(!pool.length)return;const order=pool.slice(0,5).sort(()=>Math.random()-.5);s={phase:'intro',scene:0,order,index:0,done:[],started:0,launched:false,hp:100,boss:100};save(s);scene()}
+function start(){const pool=games();if(!pool.length)return;const order=pool.sort(()=>Math.random()-.5);s={phase:'intro',scene:0,order,index:0,done:[],started:0,launched:false,hp:100,boss:100};save(s);scene()}
 function scene(){const arr=[
 ['A STRANGE WALK','A traveller wanders through a familiar world. The sky flickers. Buildings and characters from other games flash across the horizon.','🚶'],
 ['THE CONTROL ROOM','The traveller discovers the Administrator at a wall of live game feeds, forcing every world under one command. The games are being taken over.','🧑‍🚀'],
