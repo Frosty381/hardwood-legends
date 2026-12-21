@@ -74,3 +74,51 @@ const extraCast=[
 ];
 extraCast.forEach((c,i)=>{const el=document.createElement('div');el.className='cyber-rift-peeker '+(c.side==='left'?'cyber-rift-left':'cyber-rift-right');el.style.top=(i===0?'76%':'18%');el.style.setProperty('--rift-a',c.a);el.style.setProperty('--rift-b',c.b);el.style.setProperty('--rift-glow',c.glow);el.style.animationDelay=(4+i*2)+'s';el.innerHTML='<div class="rift-face">'+c.emoji+'</div><span class="rift-label">'+c.label+'</span>';el.setAttribute('aria-hidden','true');document.body.append(el)});
 })();
+
+
+/* Rare full character breach: a game-style skin steps through a crack, then retreats */
+(()=>{'use strict';
+if(!document.querySelector('.hero')&&!document.querySelector('#gameGrid'))return;
+const style=document.createElement('style');
+style.textContent=`
+.cyber-breach{position:fixed;z-index:10;pointer-events:none;width:190px;height:280px;display:flex;align-items:flex-end;justify-content:center;opacity:0;filter:drop-shadow(0 0 18px var(--breach-glow));}
+.cyber-breach-portal{position:absolute;bottom:12px;width:150px;height:38px;border:3px solid var(--breach-glow);border-radius:50%;background:radial-gradient(ellipse,#d8faff99 0%,var(--breach-glow) 22%,#172044 70%,transparent 72%);box-shadow:0 0 22px var(--breach-glow),inset 0 0 16px #fff8;transform:scaleX(.2);opacity:0}
+.cyber-breach-person{position:relative;width:112px;height:230px;transform:translateY(230px) scale(.75);transform-origin:bottom center}
+.cyber-breach-head{position:absolute;top:8px;left:39px;width:36px;height:42px;border-radius:42% 42% 46% 46%;background:linear-gradient(135deg,#d8a77e,#68483f);border:2px solid #171b2d;z-index:2;box-shadow:0 0 9px #fff5}
+.cyber-breach-visor{position:absolute;top:20px;left:38px;width:39px;height:13px;border-radius:5px;background:linear-gradient(90deg,#10162a,#8ef5ff,#10162a);z-index:3;box-shadow:0 0 12px var(--breach-glow)}
+.cyber-breach-torso{position:absolute;top:48px;left:25px;width:65px;height:91px;border:3px solid #171b2d;border-radius:15px 15px 9px 9px;background:linear-gradient(135deg,var(--breach-a),var(--breach-b));box-shadow:inset 0 0 15px #fff3}
+.cyber-breach-torso:after{content:attr(data-mark);position:absolute;inset:25px 0 auto;text-align:center;font:1000 25px 'Barlow Condensed',sans-serif;color:#fff;text-shadow:0 2px 6px #000}
+.cyber-breach-arm{position:absolute;top:56px;width:22px;height:91px;border:3px solid #171b2d;border-radius:14px;background:linear-gradient(var(--breach-a),#25243b);transform-origin:top center}
+.cyber-breach-arm.left{left:9px;transform:rotate(18deg)}.cyber-breach-arm.right{right:8px;transform:rotate(-22deg)}
+.cyber-breach-leg{position:absolute;top:133px;width:27px;height:87px;border:3px solid #171b2d;border-radius:8px 8px 12px 12px;background:linear-gradient(#30344e,#111827)}
+.cyber-breach-leg.left{left:27px;transform:rotate(5deg)}.cyber-breach-leg.right{right:25px;transform:rotate(-5deg)}
+.cyber-breach-label{position:absolute;bottom:-13px;white-space:nowrap;font:900 10px 'DM Sans',sans-serif;letter-spacing:.16em;color:#fff;text-shadow:0 2px 8px #000,0 0 12px var(--breach-glow)}
+.cyber-breach.show{animation:breachAppear 6.2s ease-in-out forwards}
+.cyber-breach.show .cyber-breach-person{animation:breachStep 6.2s cubic-bezier(.2,.75,.2,1) forwards}
+.cyber-breach.show .cyber-breach-portal{animation:breachPortal 6.2s ease-in-out forwards}
+@keyframes breachAppear{0%,100%{opacity:0}12%,82%{opacity:1}}
+@keyframes breachStep{0%,8%{transform:translateY(230px) scale(.75)}27%,68%{transform:translateY(0) scale(1)}82%,100%{transform:translateY(230px) scale(.75)}}
+@keyframes breachPortal{0%,8%,84%,100%{opacity:0;transform:scaleX(.2)}20%,76%{opacity:1;transform:scaleX(1.1)}}
+@media(max-width:600px){.cyber-breach{scale:.72;transform-origin:bottom center}}
+@media(prefers-reduced-motion:reduce){.cyber-breach{display:none!important}}
+`;
+document.head.append(style);
+const skins=[
+ {name:'LAST STAND // OUTBREAK',mark:'LS',a:'#78944c',b:'#263d32',glow:'#b8ff83'},
+ {name:'HARDWOOD // COURTSIDE',mark:'24',a:'#e66d32',b:'#6d263f',glow:'#ffb16c'},
+ {name:'CYBER STRIKE // ELITE',mark:'X',a:'#2386a5',b:'#20244f',glow:'#70eaff'},
+ {name:'DUSTLINE // WANDERER',mark:'DX',a:'#b47b3f',b:'#493329',glow:'#ffd18a'}
+];
+function spawn(){
+ if(document.hidden)return schedule();
+ const skin=skins[Math.floor(Math.random()*skins.length)];
+ const el=document.createElement('div');el.className='cyber-breach';
+ const side=Math.random();
+ el.style.left=(side<.33?'4vw':side<.66?'calc(50vw - 95px)':'calc(96vw - 190px)');
+ el.style.bottom='4vh';el.style.setProperty('--breach-a',skin.a);el.style.setProperty('--breach-b',skin.b);el.style.setProperty('--breach-glow',skin.glow);
+ el.innerHTML='<div class="cyber-breach-portal"></div><div class="cyber-breach-person"><div class="cyber-breach-head"></div><div class="cyber-breach-visor"></div><div class="cyber-breach-torso" data-mark="'+skin.mark+'"></div><div class="cyber-breach-arm left"></div><div class="cyber-breach-arm right"></div><div class="cyber-breach-leg left"></div><div class="cyber-breach-leg right"></div></div><div class="cyber-breach-label">'+skin.name+'</div>';
+ document.body.append(el);requestAnimationFrame(()=>el.classList.add('show'));setTimeout(()=>el.remove(),6500);schedule();
+}
+function schedule(){setTimeout(spawn,18000+Math.random()*17000)}
+schedule();
+})();
