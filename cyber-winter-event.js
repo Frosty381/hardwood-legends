@@ -22,3 +22,20 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  setInterval(snow,850);for(let i=0;i<9;i++)setTimeout(snow,i*160);
 }
 })();
+
+/* CYBER COLLISION TEASER — escalating fractures, no story spoilers */
+(()=>{'use strict';
+const start=Date.parse('2026-12-22T12:00:00+10:30'),origin=Date.parse('2026-12-21T22:00:00+10:30');
+const header=document.querySelector('header');
+if(header&&!document.querySelector('.cyber-collision-teaser')){
+ const bar=document.createElement('a');bar.className='cyber-collision-teaser';bar.href='cyber-collision.html';bar.innerHTML='<span>⚠ SIGNAL ANOMALY DETECTED</span><b>SOMETHING IS COMING · 22 DEC · 12:00 PM ADELAIDE</b><span>INVESTIGATE ↗</span>';
+ bar.style.cssText='display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(90deg,#15152a,#24203d,#15152a);border-bottom:1px solid #9d75ff77;color:#f4f2ff;text-decoration:none;font:800 10px "DM Sans";letter-spacing:.12em;position:relative;z-index:4';
+ bar.querySelector('span').style.color='#68e7ff';header.insertAdjacentElement('afterend',bar);
+}
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+svg.setAttribute('viewBox','0 0 1000 700');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
+svg.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:7;pointer-events:none;opacity:.62';
+const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('fill','none');g.setAttribute('stroke','#c9efff');g.setAttribute('stroke-width','1.1');g.setAttribute('filter','drop-shadow(0 0 3px #8deaff)');svg.append(g);document.body.append(svg);
+function draw(){g.replaceChildren();const n=Math.min(10,1+Math.floor(Math.max(0,Date.now()-origin)/(90*60*1000)));for(let i=0;i<n;i++){const x=80+(i*173)%840,y=60+(i*97)%560;[['M'+x+' '+y+' l-55 -35 l-26 7'],['M'+x+' '+y+' l38 34 l12 55'],['M'+x+' '+y+' l8 -52 l44 -25'],['M'+x+' '+y+' l-32 42 l-48 15']].forEach(a=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',a[0]);g.append(p)})}}
+draw();setInterval(draw,60000);
+})();
