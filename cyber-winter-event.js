@@ -39,3 +39,37 @@ const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribut
 function draw(){g.replaceChildren();const n=Math.min(10,1+Math.floor(Math.max(0,Date.now()-origin)/(90*60*1000)));for(let i=0;i<n;i++){const x=80+(i*173)%840,y=60+(i*97)%560;[['M'+x+' '+y+' l-55 -35 l-26 7'],['M'+x+' '+y+' l38 34 l12 55'],['M'+x+' '+y+' l8 -52 l44 -25'],['M'+x+' '+y+' l-32 42 l-48 15']].forEach(a=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',a[0]);g.append(p)})}}
 draw();setInterval(draw,60000);
 })();
+
+
+/* Homepage-only collision rifts and game-character peeks */
+(()=>{'use strict';
+if(!document.querySelector('.hero')&&!document.querySelector('#gameGrid'))return;
+const css=document.createElement('style');
+css.textContent=`
+.cyber-rift-peeker{position:fixed;z-index:8;pointer-events:none;width:76px;height:92px;display:flex;align-items:flex-start;justify-content:center;filter:drop-shadow(0 0 12px var(--rift-glow));opacity:0;animation:riftPeek 8s ease-in-out infinite}
+.cyber-rift-peeker .rift-face{width:62px;height:66px;border:2px solid var(--rift-glow);border-radius:19px 19px 24px 24px;background:linear-gradient(145deg,var(--rift-a),var(--rift-b));box-shadow:inset 0 -12px 20px #0008,0 0 18px var(--rift-glow);display:flex;align-items:center;justify-content:center;font-size:30px;position:relative}
+.cyber-rift-peeker .rift-face:before,.cyber-rift-peeker .rift-face:after{content:"";position:absolute;top:23px;width:6px;height:6px;border-radius:50%;background:#eafaff;box-shadow:0 0 8px #fff}
+.cyber-rift-peeker .rift-face:before{left:16px}.cyber-rift-peeker .rift-face:after{right:16px}
+.cyber-rift-peeker .rift-label{position:absolute;top:68px;white-space:nowrap;font:800 8px "DM Sans";letter-spacing:.12em;color:#e8f7ff;text-shadow:0 2px 8px #000}
+.cyber-rift-left{left:0;top:32%;transform:translateX(-68px);animation-name:riftPeekLeft}
+.cyber-rift-right{right:0;top:58%;transform:translateX(68px);animation-name:riftPeekRight}
+.cyber-rift-bottom{left:68%;bottom:0;transform:translateY(75px);animation-name:riftPeekBottom}
+@keyframes riftPeekLeft{0%,10%,100%{opacity:0;translate:-64px 0}18%,33%{opacity:1;translate:12px 0}43%,55%{opacity:0;translate:-64px 0}}
+@keyframes riftPeekRight{0%,30%,100%{opacity:0;translate:64px 0}39%,54%{opacity:1;translate:-12px 0}64%,72%{opacity:0;translate:64px 0}}
+@keyframes riftPeekBottom{0%,52%,100%{opacity:0;translate:0 75px}61%,76%{opacity:1;translate:0 -10px}86%,92%{opacity:0;translate:0 75px}}
+@media(max-width:600px){.cyber-rift-peeker{scale:.78}.cyber-rift-left{top:40%}.cyber-rift-right{top:68%}}
+@media(prefers-reduced-motion:reduce){.cyber-rift-peeker{display:none}}
+`;
+document.head.append(css);
+const cast=[
+ {side:'cyber-rift-left',label:'HARDWOOD',emoji:'🏀',a:'#c45b36',b:'#46213b',glow:'#ff9b68'},
+ {side:'cyber-rift-right',label:'CYBER STRIKE',emoji:'🥷',a:'#246b91',b:'#191b42',glow:'#67e7ff'},
+ {side:'cyber-rift-bottom',label:'VOLLEYBALL',emoji:'🏐',a:'#6b49a8',b:'#20214c',glow:'#b99aff'}
+];
+cast.forEach((c,i)=>{const el=document.createElement('div');el.className='cyber-rift-peeker '+c.side;el.style.setProperty('--rift-a',c.a);el.style.setProperty('--rift-b',c.b);el.style.setProperty('--rift-glow',c.glow);el.style.animationDelay=(i*1.5)+'s';el.innerHTML='<div class="rift-face">'+c.emoji+'</div><span class="rift-label">'+c.label+'</span>';el.setAttribute('aria-hidden','true');document.body.append(el)});
+const extraCast=[
+ {label:'DUSTLINE',emoji:'🤠',a:'#9a6738',b:'#34222b',glow:'#e8b76f',side:'left'},
+ {label:'BATTLE SHENANIGANS',emoji:'🤖',a:'#a13c68',b:'#321b45',glow:'#ff78bb',side:'right'}
+];
+extraCast.forEach((c,i)=>{const el=document.createElement('div');el.className='cyber-rift-peeker '+(c.side==='left'?'cyber-rift-left':'cyber-rift-right');el.style.top=(i===0?'76%':'18%');el.style.setProperty('--rift-a',c.a);el.style.setProperty('--rift-b',c.b);el.style.setProperty('--rift-glow',c.glow);el.style.animationDelay=(4+i*2)+'s';el.innerHTML='<div class="rift-face">'+c.emoji+'</div><span class="rift-label">'+c.label+'</span>';el.setAttribute('aria-hidden','true');document.body.append(el)});
+})();
