@@ -34,9 +34,9 @@ if(header&&!document.querySelector('.cyber-collision-teaser')){
 }
 const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
 svg.setAttribute('viewBox','0 0 1000 700');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
-svg.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:7;pointer-events:none;opacity:.62';
-const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('fill','none');g.setAttribute('stroke','#c9efff');g.setAttribute('stroke-width','1.1');g.setAttribute('filter','drop-shadow(0 0 3px #8deaff)');svg.append(g);document.body.append(svg);
-function draw(){g.replaceChildren();const n=Math.min(10,1+Math.floor(Math.max(0,Date.now()-origin)/(90*60*1000)));for(let i=0;i<n;i++){const x=80+(i*173)%840,y=60+(i*97)%560;[['M'+x+' '+y+' l-55 -35 l-26 7'],['M'+x+' '+y+' l38 34 l12 55'],['M'+x+' '+y+' l8 -52 l44 -25'],['M'+x+' '+y+' l-32 42 l-48 15']].forEach(a=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',a[0]);g.append(p)})}}
+svg.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:7;pointer-events:none;opacity:.94';
+const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('fill','none');g.setAttribute('stroke','#c9efff');g.setAttribute('stroke-width','2.4');g.setAttribute('filter','drop-shadow(0 0 3px #8deaff)');svg.append(g);document.body.append(svg);
+function draw(){g.replaceChildren();const elapsed=Math.max(0,Date.now()-origin);const hubs=Math.min(18,8+Math.floor(elapsed/(35*60*1000)));for(let i=0;i<hubs;i++){const x=55+(i*137)%900,y=45+(i*211)%610;for(let ray=0;ray<9;ray++){const angle=(Math.PI*2*ray/9)+(i*.37),len=95+(i*29+ray*41)%190,dx=Math.cos(angle),dy=Math.sin(angle),mx=x+dx*len*.55+Math.sin(ray*3+i)*22,my=y+dy*len*.55+Math.cos(ray*2+i)*18,ex=x+dx*len,ey=y+dy*len;const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${x} ${y} L${mx} ${my} L${ex} ${ey}`);p.setAttribute('stroke-width',ray%3===0?'3.6':'2.1');g.append(p);if(ray%2===0){const b=document.createElementNS('http://www.w3.org/2000/svg','path');const bx=mx-dy*(24+ray*2),by=my+dx*(24+ray*2);b.setAttribute('d',`M${mx} ${my} L${bx} ${by} L${bx-dy*28} ${by+dx*28}`);b.setAttribute('stroke-width','1.7');g.append(b)}}}}
 draw();setInterval(draw,60000);
 })();
 
