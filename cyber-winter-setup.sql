@@ -107,3 +107,14 @@ begin
 end; $$;
 revoke all on function public.cyber_my_cosmetics() from public;
 grant execute on function public.cyber_my_cosmetics() to authenticated;
+
+create or replace function public.cyber_winter_gift_status()
+returns boolean language plpgsql stable security definer set search_path=public,auth
+as $$
+begin
+ if auth.uid() is null then return false; end if;
+ return exists(select 1 from public.cyber_winter_gifts
+   where user_id=auth.uid() and gift_day=timezone('utc',now())::date);
+end; $$;
+revoke all on function public.cyber_winter_gift_status() from public;
+grant execute on function public.cyber_winter_gift_status() to authenticated;
