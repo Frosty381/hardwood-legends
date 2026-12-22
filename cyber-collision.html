@@ -153,11 +153,14 @@ function addStars(count=500){const arr=[];for(let i=0;i<count;i++)arr.push((Math
 function addWindow(parent,x,y,z,w,h,color){const m=mat(color,.28,.2,color,1.5);const o=box(parent,x,y,z,w,h,.035,m);return o}
 function buildCity(){setBase(0x080d1b);const road=box(scene,0,-.04,-9,14,.08,70,mat(0x090e18,.95,.02));const roadGrid=new THREE.Mesh(new THREE.PlaneGeometry(14,70),mat(0x15253a,.8,.12));roadGrid.rotation.x=-Math.PI/2;roadGrid.position.set(0,.012,-9);roadGrid.material.map=makeGridTexture();roadGrid.material.needsUpdate=true;scene.add(roadGrid);
  for(let side of [-1,1]){box(scene,side*7.25,.13,-9,.42,.26,70,mat(0x34415b,.58,.4));for(let z=20;z>-43;z-=5){box(scene,side*2.9,.015,z,.1,.025,2.4,mat(0x65eaff,.25,.1,0x1c8aaa,1))}}
- for(let i=0;i<52;i++){const side=i%2?1:-1,x=side*(9+Math.random()*8),z=17-Math.floor(i/2)*2.35,h=7+Math.random()*17,w=2.2+Math.random()*3.6,d=2.5+Math.random()*3.5;
+ const windowGeo=new THREE.BoxGeometry(.3,.48,.035),windowMatA=mat(0x41d8ff,.22,.1,0x2d9fcf,1.5),windowMatB=mat(0x5547a5,.22,.15,0x392c9a,1.5);
+ const windowA=new THREE.InstancedMesh(windowGeo,windowMatA,1200),windowB=new THREE.InstancedMesh(windowGeo,windowMatB,1200);windowA.castShadow=windowB.castShadow=false;windowA.receiveShadow=windowB.receiveShadow=false;
+ let windowACount=0,windowBCount=0;const dummy=new THREE.Object3D();
+ for(let i=0;i<38;i++){const side=i%2?1:-1,x=side*(9+Math.random()*8),z=17-Math.floor(i/2)*2.9,h=7+Math.random()*16,w=2.2+Math.random()*3.6,d=2.5+Math.random()*3.5;
   const b=box(scene,x,h/2,z,w,h,d,mat(i%4===0?0x25334d:0x121b2d,.78,.2));box(scene,x,h+.12,z,w*.78,.24,d*.82,mat(0x303d5c,.48,.45));
-  for(let yy=1.1;yy<h-1;yy+=1.35)for(let xx=-1;xx<=1;xx++)addWindow(scene,x+xx*w*.29,yy,z+d/2+.025,.3,.48,(i+Math.floor(yy))%5===0?0x55dcff:0x574a9d);
-  if(i%3===0){const sign=box(scene,x,h*.58,z+d/2+.09,w*.48,.65,.08,mat(0x0c2439,.35,.3,0x153d68,1));}
+  for(let yy=1.4;yy<h-1;yy+=2.15)for(let xx=-1;xx<=1;xx++){dummy.position.set(x+xx*w*.29,yy,z+d/2+.025);dummy.rotation.set(0,0,0);dummy.scale.set(1,1,1);dummy.updateMatrix();if((i+Math.round(yy)+xx)%4===0)windowB.setMatrixAt(windowBCount++,dummy.matrix);else windowA.setMatrixAt(windowACount++,dummy.matrix)}
  }
+ windowA.count=windowACount;windowB.count=windowBCount;windowA.instanceMatrix.needsUpdate=true;windowB.instanceMatrix.needsUpdate=true;scene.add(windowA,windowB);
  for(let i=0;i<14;i++){const pole=new THREE.Group();pole.position.set(i%2?6.1:-6.1,0,18-i*4.7);scene.add(pole);box(pole,0,2.4,0,.08,4.8,.08,mat(0x4a5a75,.35,.7));const arm=box(pole,i%2?-.48:.48,4.7,0,1,.08,.08,mat(0x4a5a75,.35,.7));const lamp=sphere(pole,i%2?-.9:.9,4.65,0,.16,mat(0x72eaff,.16,.2,0x40cfff,2),12);const light=new THREE.PointLight(0x5bcfff,4,9);light.position.copy(lamp.position);pole.add(light)}
  const tower=box(scene,0,8,-30,9,16,5,mat(0x202b46,.44,.5));box(scene,0,15.9,-30,10,.5,6,mat(0x45506f,.28,.7));for(let i=-2;i<=2;i++)addWindow(scene,i*1.45,10,-27.43,.52,3.8,0x6b5aff);
  cityDoorLeft=box(scene,-.87,2.2,-27.35,1.72,4.4,.32,mat(0x080f20,.3,.75,0x163a63,1.2));cityDoorRight=box(scene,.87,2.2,-27.35,1.72,4.4,.32,mat(0x080f20,.3,.75,0x163a63,1.2));box(scene,-1.82,2.2,-27.2,.12,4.8,.16,mat(0x69eaff,.2,.4,0x31cfff,2));box(scene,1.82,2.2,-27.2,.12,4.8,.16,mat(0x69eaff,.2,.4,0x31cfff,2));
