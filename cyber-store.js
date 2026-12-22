@@ -129,5 +129,5 @@ createStoreChrome();
 refresh();
 watch();
 $$('#cyberStoreSidebar [data-store-nav]').forEach(a=>a.addEventListener('click',()=>{$$('#cyberStoreSidebar .cyber-store-side-link').forEach(x=>x.classList.toggle('active',x===a))}));
-if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* The homepage already registers and updates the app service worker. */
 })();
