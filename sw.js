@@ -1,5 +1,5 @@
 /* CYBER offline shell — resilient startup without hijacking game pages */
-const CACHE_NAME='cyber-app-v8';
+const CACHE_NAME='cyber-app-v9';
 const APP_SHELL=[
  '/hardwood-legends/index.html',
  '/hardwood-legends/manifest.webmanifest',
@@ -37,7 +37,7 @@ self.addEventListener('fetch',event=>{
     const questScript='<script src="cyber-collision-quest.js"></script>';
     if(!source.includes(questScript)){
      const pos=source.toLowerCase().lastIndexOf('</body>');
-     if(pos>=0)source=source.slice(0,pos)+questScript+'\\n'+source.slice(pos);
+     if(pos>=0)source=source.slice(0,pos)+questScript+'\n'+source.slice(pos);
     }
     const headers=new Headers(upstream.headers);
     headers.delete('content-length');headers.delete('content-encoding');
