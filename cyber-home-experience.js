@@ -138,8 +138,6 @@ function initSlider(){
  if(grid&&'MutationObserver'in window){let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;setTimeout(()=>{queued=false;refreshSlides()},350)}).observe(grid,{childList:true,subtree:true});}
 }
 function initAccount(){
- const signIn=$('heroAccount');
- signIn?.addEventListener('click',()=>{if($('accountBtn'))$('accountBtn').click()});
  if(!window.supabase?.createClient){setUser(null);return}
  try{client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);}
  catch(e){setUser(null);return}
