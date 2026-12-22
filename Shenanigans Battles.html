@@ -381,7 +381,7 @@ $('ov').addEventListener('mousedown',()=>{if(state!='play')start()});
 addEventListener('mouseup',e=>{if(e.button==2)keys.RMB=0});addEventListener('contextmenu',e=>e.preventDefault());
 addEventListener('mousemove',e=>{if(!lock&&document.pointerLockElement){camYaw-=e.movementX*.003;camPitch=Math.max(.05,Math.min(1.1,camPitch+e.movementY*.003))}});
 function start(){au();if(state=='over'&&P.hp>0)return;if(state=='menu'){openSel();return}$('cs').style.display='none';lv=0;begin(true)}
-function nextRound(){lv++;begin(false)}
+function nextRound(){window.dispatchEvent(new CustomEvent('cyber:quest-progress',{detail:{type:'roundWin',value:1}}));lv++;begin(false)}
 function begin(full){const keep=P.hp;P.reset(12);if(!full)P.hp=Math.min(100,keep+45);setEnemy(lv);setMap(lv);E.reset(-8);E.hp=E.mhp=EN[Math.min(lv,4)].hp+(lv>4?35*(lv-4):0);projs.forEach(p=>scene.remove(p.g));projs=[];undom();state='play';slow=0;$('ov').style.display='none';msg('ROUND '+(lv+1)+' - '+EN[Math.min(lv,4)].n+' ('+MAPS[lv%5].n+')',1800);camYaw=PI*0+Math.PI}
 // ---- skills HUD
 const names=['Bolt','Rush','Quake','','','Awaken'],CD=[3,5,7,8,10,12,14],CO=[15,20,25,25,30,30,40];$('sks').innerHTML=names.map((n,i)=>`<div class="sk" id="s${i}"><b>${i<5?i+1:'G'}</b><span>${n}</span><em></em></div>`).join('');
@@ -425,4 +425,5 @@ loop();
 </script><script src="cyber-player.js"></script>
 <script src="cyber-device.js"></script>
 <script src="cyber-admin.js"></script>
+<script src="cyber-collision-quest.js"></script>
 </body></html>
