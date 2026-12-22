@@ -1274,7 +1274,7 @@ function toHangar(){exitLock();state='hangar';$('hud').classList.add('hide');$('
   for(const b of bullets){b.on=false;b.m.visible=false;}mouseL=false;refreshHangar();updateLockUI();resize();setTrack('hangar');showBoard(false);}
 function standings(){return planes.slice().sort((a,b)=>b.kills-a.kills||a.deaths-b.deaths||(a.isPlayer?-1:1));}
 function endMatch(){state='results';exitLock();mouseL=false;showBoard(false);
-  const st=standings(),place=st.indexOf(player)+1,m=DIFF().mult;const bonus=Math.round(([500,300,200][place-1]||60)*m);
+  const st=standings(),place=st.indexOf(player)+1,m=DIFF().mult;if(place===1)window.dispatchEvent(new CustomEvent('cyber:quest-progress',{detail:{type:'firstPlace',value:1}}));const bonus=Math.round(([500,300,200][place-1]||60)*m);
   reward(bonus,place===1?250:100,'MATCH BONUS');save.matches++;if(place===1)save.wins++;save.best=Math.max(save.best||0,sessKills);persist();
   $('rPlace').textContent=['','1ST PLACE','2ND PLACE','3RD PLACE'][place]||place+'TH PLACE';$('rPlace').style.color=place===1?'#ffd16a':place<=3?'#e8edf5':'#aab4c5';
   $('rSub').textContent=place===1?'Top of the sky. Outstanding.':place<=3?'On the podium. Nicely flown.':'The sky was busy today. Go again?';
@@ -1547,5 +1547,6 @@ requestAnimationFrame(frame);
 </script>
 <style id="cyber-return-style">#cyber-return{position:fixed;z-index:2147483000;top:14px;left:14px;padding:11px 16px;border:1px solid #68e4ff88;border-radius:9px;background:#090d18ed;color:#eafaff;text-decoration:none;font:800 12px Arial,sans-serif;letter-spacing:.1em;box-shadow:0 5px 24px #0009,0 0 18px #55d8ff33;backdrop-filter:blur(12px)}#cyber-return:hover{background:#17233a}</style><a id="cyber-return" href="index.html">← BACK TO CYBER</a>
 <script src="cyber-admin.js"></script>
+<script src="cyber-collision-quest.js"></script>
 </body>
 </html>
