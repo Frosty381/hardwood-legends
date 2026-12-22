@@ -25,7 +25,7 @@
   overlay.setAttribute('role','dialog');
   overlay.setAttribute('aria-modal','true');
   overlay.setAttribute('aria-labelledby','cyber-restore-title');
-  overlay.innerHTML = `<section class="restore-card"><i class="restore-spark s1"></i><i class="restore-spark s2"></i><i class="restore-spark s3"></i><i class="restore-spark s4"></i><div class="restore-orb" aria-hidden="true">✓</div><div class="restore-kicker">CYBER SYSTEM STATUS · RESTORED</div><h2 id="cyber-restore-title">WE DID IT.<span>WE'RE BACK.</span></h2><p>CYBER's database is back up and running. Your worlds are connected, the systems are online, and we're ready to play again. Thank you for being part of CYBER.</p><button class="restore-close" type="button">ENTER CYBER</button></section>`;
+  overlay.innerHTML = `<section class="restore-card"><i class="restore-spark s1"></i><i class="restore-spark s2"></i><i class="restore-spark s3"></i><i class="restore-spark s4"></i><div class="restore-orb" aria-hidden="true">✓</div><div class="restore-kicker">CYBER 2027 REFRESH</div><h2 id="cyber-restore-title">WE DID A REFRESH<span>FOR 2027.</span></h2><p>We did a refresh for 2027 for you. CYBER has a cleaner look, a sharper home screen and smoother ways to jump into your favourite worlds. Thanks for being part of CYBER.</p><button class="restore-close" type="button">ENTER CYBER</button></section>`;
   document.body.append(overlay);
   const close = () => overlay.remove();
   overlay.querySelector('button').addEventListener('click',close);
