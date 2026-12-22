@@ -84,7 +84,9 @@ function cardData(){
   const link=card.querySelector('.game-foot a[href]');
   const art=card.querySelector('.art');
   if(!link||!art||/coming soon/i.test(card.innerText))return null;
-  return {title,description:card.querySelector('.game-info p')?.textContent?.trim()||'Jump into this world and start playing.',type:card.querySelector('.game-foot span')?.textContent?.trim()||'CYBER ORIGINAL',href:link.getAttribute('href'),art:art.cloneNode(true),tag:card.querySelector('.tag')?.textContent?.trim()||'AVAILABLE'};
+  const poster=art.cloneNode(true);
+  poster.querySelectorAll('.cyber-fav').forEach(button=>button.remove());
+  return {title,description:card.querySelector('.game-info p')?.textContent?.trim()||'Jump into this world and start playing.',type:card.querySelector('.game-foot span')?.textContent?.trim()||'CYBER ORIGINAL',href:link.getAttribute('href'),art:poster,tag:card.querySelector('.tag')?.textContent?.trim()||'AVAILABLE'};
  }).filter(Boolean);
 }
 function buildDots(){
