@@ -1054,7 +1054,7 @@ document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLower
    if(isIOS){showHint('To install CYBER: tap Share in Safari, then choose “Add to Home Screen”.');return;}
    showHint('In your browser menu, choose “Install CYBER” or “Add to Home Screen” to install the app.');
  });
- if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(error=>console.warn('CYBER offline support unavailable:',error)));}
+ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2027-refresh').then(registration=>registration.update()).catch(error=>console.warn('CYBER offline support unavailable:',error)));}
 })();
 </script>
 <script src="cyber-device.js"></script>
