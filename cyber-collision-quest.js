@@ -1,0 +1,40 @@
+(()=>{'use strict';
+const params=new URLSearchParams(location.search),id=params.get('cyberQuest');
+if(!id)return;
+const quests={
+ nba:{name:'THE LAST POSSESSION',world:'MBA 2K 27',desc:'Win a full match. Bring home the Court Fragment.',target:1,unit:'MATCH WIN',type:'matchWin',icon:'🏀',accent:'#ff9a59'},
+ courtside:{name:'THE RIVALRY RUN',world:'COURTSIDE 27',desc:'Score 5 baskets for your team in one match.',target:5,unit:'BUCKETS',type:'bucket',icon:'🏀',accent:'#65eaff'},
+ laststand:{name:'HOLD THE LINE',world:'LAST STAND',desc:'Earn a Victory Royale. Be the last squad standing.',target:1,unit:'VICTORY ROYALE',type:'victory',icon:'🛡️',accent:'#98f17a'},
+ bastion:{name:'BREAK THE SIEGE',world:'BASTION DEFENSE',desc:'Clear 5 enemy waves in one defence run.',target:5,unit:'WAVES CLEARED',type:'wave',icon:'🏰',accent:'#ffc36d'},
+ volleyball:{name:'THREE-TOUCH COMBO',world:'VOLLEYBALL LEGENDS',desc:'Win 5 rallies for your team. Keep the pressure on.',target:5,unit:'RALLIES WON',type:'rally',icon:'🏐',accent:'#ff80c5'},
+ dustline:{name:'LOST SIGNAL',world:'DUST LINE OPEN RANGE',desc:'Clear the 3-wave outlaw raid and secure the signal.',target:1,unit:'RAID CLEARED',type:'raidWin',icon:'🤠',accent:'#f1b875'},
+ deflect:{name:'PERFECT REFLECTION',world:'DEFLECT',desc:'Defeat the Lava Beast and claim its reactor shard.',target:1,unit:'BOSS DEFEATED',type:'beast',icon:'⚡',accent:'#aa92ff'},
+ shenanigans:{name:'CHAOS CONTROL',world:'SHENANIGANS BATTLES',desc:'Win 3 consecutive rounds against the arena challengers.',target:3,unit:'ROUNDS WON',type:'roundWin',icon:'🥊',accent:'#ff70a8'},
+ sky:{name:'HIGH ALTITUDE',world:'SKY BATTLES',desc:'Finish a full battle in 1st place.',target:1,unit:'1ST PLACE',type:'firstPlace',icon:'✈️',accent:'#86b8ff'}
+};
+const q=quests[id];if(!q){console.warn('[CYBER quest] Unknown quest id:',id);return}
+const SAVE='cyber_collision_live_v1',PROGRESS='cyber_collision_active_quest_v1';
+let progress=0,done=false;
+try{
+ const event=JSON.parse(localStorage.getItem(SAVE)||'null');
+ if(!event||!event.launched||event.gameId!==id){console.warn('[CYBER quest] Event hand-off missing; quest HUD not armed.');return}
+ const prev=JSON.parse(localStorage.getItem(PROGRESS)||'null');
+ if(prev&&prev.id===id&&!prev.done)progress=Math.max(0,Math.min(q.target,+prev.progress||0));
+}catch(e){console.warn('[CYBER quest] Local progress unavailable.',e)}
+const style=document.createElement('style');
+style.textContent="#cyberQuestHud{position:fixed;z-index:2147483000;top:74px;right:16px;width:min(330px,calc(100vw - 28px));padding:13px 15px 14px;border:1px solid color-mix(in srgb,var(--cq-accent) 65%,transparent);border-radius:12px;background:linear-gradient(145deg,#0a1020f2,#101326ee 65%,#17112aee);color:#f4f7ff;box-shadow:0 15px 45px #0009,0 0 23px color-mix(in srgb,var(--cq-accent) 18%,transparent);font:600 12px DM Sans,Arial,sans-serif;backdrop-filter:blur(14px);pointer-events:auto}#cyberQuestHud *{box-sizing:border-box}#cyberQuestHud .cq-head{display:flex;align-items:center;gap:10px}#cyberQuestHud .cq-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--cq-accent);border-radius:9px;background:color-mix(in srgb,var(--cq-accent) 18%,#08101c);font-size:20px;flex:none}#cyberQuestHud .cq-over{min-width:0;flex:1}#cyberQuestHud .cq-world{font-size:8px;letter-spacing:.19em;font-weight:900;color:var(--cq-accent)}#cyberQuestHud .cq-name{font:900 22px/.96 Barlow Condensed,Impact,sans-serif;letter-spacing:.04em;margin-top:4px;text-transform:uppercase}#cyberQuestHud .cq-desc{color:#b8c4d8;font-size:10px;line-height:1.55;margin:10px 0 11px}#cyberQuestHud .cq-row{display:flex;justify-content:space-between;gap:8px;color:#dce8f7;font-size:9px;font-weight:900;letter-spacing:.1em}#cyberQuestHud .cq-row span:last-child{color:var(--cq-accent);font-variant-numeric:tabular-nums}#cyberQuestHud .cq-track{height:7px;border-radius:10px;background:#ffffff1c;overflow:hidden;margin-top:7px}#cyberQuestHud .cq-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cq-accent),#fff);box-shadow:0 0 12px var(--cq-accent);transition:width .25s ease}#cyberQuestHud .cq-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#8291aa;font-size:8px;letter-spacing:.12em;font-weight:800}#cyberQuestHud .cq-return{border:1px solid #ffffff30;background:#ffffff0a;color:#a9bed1;border-radius:5px;padding:5px 7px;font:800 8px DM Sans,Arial,sans-serif;cursor:pointer}#cyberQuestFlash{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at center,#13294aef,#03050df8 70%);color:white;font-family:DM Sans,Arial,sans-serif}#cyberQuestFlash.show{display:flex;animation:cqIn .35s ease both}#cyberQuestFlash .cq-win{font:900 clamp(48px,10vw,92px)/.9 Barlow Condensed,Impact,sans-serif;text-shadow:0 0 30px var(--cq-accent)}#cyberQuestFlash p{color:#c8d7eb;font-size:12px;letter-spacing:.18em;font-weight:900}@keyframes cqIn{from{opacity:0}to{opacity:1}}@media(max-width:650px){#cyberQuestHud{top:10px;right:10px;width:min(285px,calc(100vw - 20px));padding:10px 11px}#cyberQuestHud .cq-name{font-size:19px}#cyberQuestHud .cq-desc{font-size:9px;margin:7px 0}#cyberQuestHud .cq-icon{width:30px;height:30px;font-size:17px}}@media(prefers-reduced-motion:reduce){#cyberQuestHud .cq-fill{transition:none}#cyberQuestFlash.show{animation:none}}";
+document.head.append(style);
+const hud=document.createElement('aside');hud.id='cyberQuestHud';hud.style.setProperty('--cq-accent',q.accent);
+hud.innerHTML='<div class="cq-head"><div class="cq-icon">'+q.icon+'</div><div class="cq-over"><div class="cq-world">CYBER COLLISION · LIVE QUEST</div><div class="cq-name">'+q.name+'</div></div></div><p class="cq-desc">'+q.desc+'</p><div class="cq-row"><span>OBJECTIVE PROGRESS</span><span id="cqProgressCount">0 / '+q.target+'</span></div><div class="cq-track"><div class="cq-fill" id="cqFill"></div></div><div class="cq-foot"><span>FRAGMENT SYNC ACTIVE</span><button class="cq-return" id="cqReturn">ABANDON QUEST</button></div>';
+document.body.append(hud);
+const flash=document.createElement('div');flash.id='cyberQuestFlash';flash.style.setProperty('--cq-accent',q.accent);flash.innerHTML='<div><div class="cq-win" id="cqWinTitle">FRAGMENT ACQUIRED</div><p id="cqWinCopy">RETURNING TO CYBER CENTRAL · NEXT WORLD LOADING</p></div>';document.body.append(flash);
+function persist(){try{localStorage.setItem(PROGRESS,JSON.stringify({id,progress,done,at:Date.now()}))}catch(e){}}
+function render(){const label=hud.querySelector('#cqProgressCount'),bar=hud.querySelector('#cqFill');if(label)label.textContent=progress+' / '+q.target;if(bar)bar.style.width=(progress/q.target*100)+'%'}
+function finish(){if(done)return;done=true;progress=q.target;persist();render();hud.querySelector('.cq-name').textContent='FRAGMENT SECURED';hud.querySelector('.cq-desc').textContent='Objective complete. Your character is being pulled back into CYBER central.';hud.querySelector('.cq-return').disabled=true;flash.classList.add('show');let n=3;const copy=flash.querySelector('#cqWinCopy');const countdown=()=>{if(n>0){copy.textContent='RETURNING TO CYBER CENTRAL IN '+n+'…';n--;setTimeout(countdown,650)}else location.assign('cyber-collision.html?questReturn='+encodeURIComponent(id))};setTimeout(countdown,350)}
+function add(amount=1){if(done)return;progress=Math.min(q.target,progress+Math.max(0,Number(amount)||0));persist();render();if(progress>=q.target)finish()}
+function report(type,value=1){if(done||type!==q.type)return;add(value)}
+window.CYBERCollisionQuest={id,report,add,complete:()=>finish(),progress:()=>progress};
+window.addEventListener('cyber:quest-progress',e=>{if(e.detail&&e.detail.type)report(e.detail.type,e.detail.value??1)});
+hud.querySelector('#cqReturn').onclick=()=>{flash.querySelector('#cqWinTitle').textContent='QUEST ABANDONED';flash.querySelector('#cqWinCopy').textContent='RETURNING TO THE ADMINISTRATOR PORTAL';flash.classList.add('show');setTimeout(()=>location.assign('cyber-collision.html?questAbandoned='+encodeURIComponent(id)),700)};
+render();
+})();
