@@ -1,5 +1,5 @@
 /* CYBER offline shell — resilient startup without hijacking game pages */
-const CACHE_NAME='cyber-app-v11';
+const CACHE_NAME='cyber-app-v12';
 const APP_SHELL=[
  '/hardwood-legends/index.html',
  '/hardwood-legends/manifest.webmanifest',
@@ -29,15 +29,20 @@ self.addEventListener('fetch',event=>{
  if(url.origin!==self.location.origin)return;
  /* Only the CYBER homepage gets the app-shell fallback. Never rewrite game URLs to index.html. */
  if(request.mode==='navigate'&&HOME_PATHS.includes(url.pathname)){
-  const network=fetch(request).then(async response=>{
-   if(response&&response.ok){const cache=await caches.open(CACHE_NAME);await cache.put('/hardwood-legends/index.html',response.clone());}
-   return response;
-  }).catch(()=>null);
+  /* Network-first: always show the latest homepage after a deployment.
+     Use the cached copy only when the player is offline. */
   event.respondWith((async()=>{
-   const cached=await caches.match('/hardwood-legends/index.html');
-   if(cached){network.catch(()=>{});return cached;}
-   const response=await network;
-   return response||new Response('CYBER is temporarily unavailable. Check your connection and refresh.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+   try{
+    const response=await fetch(request,{cache:'no-store'});
+    if(response&&response.ok){
+     const cache=await caches.open(CACHE_NAME);
+     await cache.put('/hardwood-legends/index.html',response.clone());
+    }
+    return response;
+   }catch(error){
+    const cached=await caches.match('/hardwood-legends/index.html');
+    return cached||new Response('CYBER is temporarily unavailable. Check your connection and refresh.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+   }
   })());
   return;
  }
