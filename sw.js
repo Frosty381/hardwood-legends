@@ -1,5 +1,5 @@
 /* CYBER offline shell — resilient startup without hijacking game pages */
-const CACHE_NAME='cyber-app-v6';
+const CACHE_NAME='cyber-app-v7';
 const APP_SHELL=[
  '/hardwood-legends/index.html',
  '/hardwood-legends/manifest.webmanifest',
