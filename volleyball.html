@@ -112,7 +112,7 @@ function hit(type,power=0){
  if(type==='spike'){act(player,'spike');let p=Math.max(.2,power)*styles[selectedStyle].spike;vel.set(THREE.MathUtils.clamp((ball.position.x-player.root.position.x)*1.2,-5,5),2.6+p*2.0,-(10.5+p*10.5));ballMode='flight';lastTouchTeam=0;aiTouches[0]++;sfx('spike');toast(p>.72?'POWER SPIKE!':'SPIKE!')}
 }
 function point(team){
- if(pointLocked)return;pointLocked=true;serveTeam=team;score[team]++;sfx('point');document.getElementById('us').textContent=score[0];document.getElementById('them').textContent=score[1];toast(team===0?'POINT! YOUR TEAM':'RIVALS SCORE');resetBall();
+ if(pointLocked)return;pointLocked=true;serveTeam=team;score[team]++;if(team===0)window.dispatchEvent(new CustomEvent('cyber:quest-progress',{detail:{type:'rally',value:1}}));sfx('point');document.getElementById('us').textContent=score[0];document.getElementById('them').textContent=score[1];toast(team===0?'POINT! YOUR TEAM':'RIVALS SCORE');resetBall();
  if((score[0]>=15||score[1]>=15)&&Math.abs(score[0]-score[1])>=2){playing=false;setTimeout(()=>{document.getElementById('home').classList.remove('hidden');document.querySelector('#home h1').innerHTML=score[0]>score[1]?'YOU <span>WIN!</span>':'MATCH <span>OVER</span>';document.querySelector('#home p').textContent='Final score: '+score[0]+' — '+score[1]+'. Play again and defend your court.'},900)}
 }
 function togglePause(){paused=!paused;document.getElementById('pause').classList.toggle('hidden',!paused)}
@@ -238,4 +238,5 @@ resetBall();
 </script><script src="cyber-player.js"></script>
 <script src="cyber-device.js"></script>
 <script src="cyber-admin.js"></script>
+<script src="cyber-collision-quest.js"></script>
 </body></html>
