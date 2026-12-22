@@ -98,15 +98,15 @@
 (()=>{'use strict';
 const SAVE_KEY='cyber_collision_live_v1',$=id=>document.getElementById(id);
 const games=[
- {name:'MBA 2K 27 — 3D BASKETBALL',href:'game.html',color:0xff8b4b,quest:'THE LAST POSSESSION',text:'Finish a full match and make the clutch play that wins it. Return here after your match to recover the Court Fragment.',intro:'The arena has gone dark. The final possession is the only thing still running.'},
- {name:'COURTSIDE 27',href:'courtside-27.html',color:0x65eaff,quest:'THE RIVALRY RUN',text:'Complete a courtside challenge and finish with a win. Recover the Rivalry Fragment.',intro:'A rival court has been pulled into the rift. The scoreboard is locked until the challenge is done.'},
- {name:'LAST STAND',href:'fortnite.html',color:0x92ff79,quest:'HOLD THE LINE',text:'Survive a full wave and eliminate the final enemy squad. Recover the Last Stand Fragment.',intro:'The breach has infected the battlefield. Hold your ground until the last wave is cleared.'},
- {name:'BASTION DEFENSE',href:'bastion-defense.html',color:0xffc36d,quest:'BREAK THE SIEGE',text:'Defend the core through a wave without letting the base fall. Recover the Bastion Fragment.',intro:'The fortress engines are under attack. Stabilise the core before the gates collapse.'},
- {name:'VOLLEYBALL LEGENDS',href:'volleyball.html',color:0xff80c5,quest:'THREE-TOUCH COMBO',text:'Complete a rally with a set and a spike, then win the point. Recover the Volley Fragment.',intro:'The net is suspended between two worlds. One perfect rally can power the portal.'},
- {name:'DUST LINE OPEN RANGE',href:'dust-line-open-range.html',color:0xf1b875,quest:'LOST SIGNAL',text:'Find the signal objective and finish one mission encounter. Recover the Dustline Fragment.',intro:'A distress signal is buried somewhere in the wasteland. Follow it and bring the signal back.'},
- {name:'DEFLECT — WAVE SURVIVAL',href:'deflect.html',color:0x9f8cff,quest:'PERFECT REFLECTION',text:'Survive a wave and successfully deflect an incoming attack. Recover the Deflect Fragment.',intro:'A hostile pulse is bouncing through the arena. Reflect it back to its source.'},
- {name:'SHENANIGANS BATTLES',href:'Shenanigans%20Battles.html',color:0xff70a8,quest:'CHAOS CONTROL',text:'Win a battle using a special ability or an environmental move. Recover the Chaos Fragment.',intro:'The physics have gone wild. Turn the chaos against the enemy and seize the fragment.'},
- {name:'SKY BATTLES',href:'sky-battles.html',color:0x86b8ff,quest:'HIGH ALTITUDE',text:'Win an aerial battle and land safely. Recover the Sky Fragment.',intro:'The last gate floats above the clouds. Claim the victory and bring the final fragment home.'}
+ {id:'nba',name:'MBA 2K 27 — 3D BASKETBALL',href:'game.html',color:0xff8b4b,quest:'THE LAST POSSESSION',text:'Finish a full match and make the clutch play that wins it. Return here after your match to recover the Court Fragment.',intro:'The arena has gone dark. The final possession is the only thing still running.'},
+ {id:'courtside',name:'COURTSIDE 27',href:'courtside-27.html',color:0x65eaff,quest:'THE RIVALRY RUN',text:'Complete a courtside challenge and finish with a win. Recover the Rivalry Fragment.',intro:'A rival court has been pulled into the rift. The scoreboard is locked until the challenge is done.'},
+ {id:'laststand',name:'LAST STAND',href:'fortnite.html',color:0x92ff79,quest:'HOLD THE LINE',text:'Survive a full wave and eliminate the final enemy squad. Recover the Last Stand Fragment.',intro:'The breach has infected the battlefield. Hold your ground until the last wave is cleared.'},
+ {id:'bastion',name:'BASTION DEFENSE',href:'bastion-defense.html',color:0xffc36d,quest:'BREAK THE SIEGE',text:'Defend the core through a wave without letting the base fall. Recover the Bastion Fragment.',intro:'The fortress engines are under attack. Stabilise the core before the gates collapse.'},
+ {id:'volleyball',name:'VOLLEYBALL LEGENDS',href:'volleyball.html',color:0xff80c5,quest:'THREE-TOUCH COMBO',text:'Complete a rally with a set and a spike, then win the point. Recover the Volley Fragment.',intro:'The net is suspended between two worlds. One perfect rally can power the portal.'},
+ {id:'dustline',name:'DUST LINE OPEN RANGE',href:'dust-line-open-range.html',color:0xf1b875,quest:'LOST SIGNAL',text:'Find the signal objective and finish one mission encounter. Recover the Dustline Fragment.',intro:'A distress signal is buried somewhere in the wasteland. Follow it and bring the signal back.'},
+ {id:'deflect',name:'DEFLECT — WAVE SURVIVAL',href:'deflect.html',color:0x9f8cff,quest:'PERFECT REFLECTION',text:'Survive a wave and successfully deflect an incoming attack. Recover the Deflect Fragment.',intro:'A hostile pulse is bouncing through the arena. Reflect it back to its source.'},
+ {id:'shenanigans',name:'SHENANIGANS BATTLES',href:'Shenanigans%20Battles.html',color:0xff70a8,quest:'CHAOS CONTROL',text:'Win a battle using a special ability or an environmental move. Recover the Chaos Fragment.',intro:'The physics have gone wild. Turn the chaos against the enemy and seize the fragment.'},
+ {id:'sky',name:'SKY BATTLES',href:'sky-battles.html',color:0x86b8ff,quest:'HIGH ALTITUDE',text:'Win an aerial battle and land safely. Recover the Sky Fragment.',intro:'The last gate floats above the clouds. Claim the victory and bring the final fragment home.'}
 ];
 let renderer,scene,camera,clock,player,admin,portals=[],roomPortal=null,finalPortal=null,worldFx=[],projectiles=[],phase='menu',s=null,cityDoorLeft=null,cityDoorRight=null,hudAcc=0,promptAcc=0;
 let input={},yaw=Math.PI,playerMoving=false,portalModalOpen=false,dialogueStep=0,bossMode='idle',bossActionUntil=0,dodgeUntil=0,bossLastAttack=0,bossCooldown=0,elapsed=0,toastTimer=0,nearAction=null;
@@ -226,7 +226,7 @@ function showDialogue(){const line=lines[dialogueStep];$('speaker').textContent=
 function endDialogue(){ $('storyBox').style.display='none';phase='roomPortal';s.phase='roomPortal';save();roomPortal=makePortal(scene,0x62eaff,1.8,'MULTIVERSE GATE');roomPortal.position.set(0,2.3,-17.2);roomPortal.rotation.y=0;setObjective('CHAPTER 03 · THE FIRST PORTAL','WALK THROUGH THE MULTIVERSE GATE');showToast('THE ADMINISTRATOR HAS OPENED THE FIRST PORTAL.')}
 function openWorldModal(i){const q=games[i];portalModalOpen=true;$('launchGame').textContent='ENTER GAME ↗';const oldBack=$('markReturned');if(oldBack)oldBack.style.display='none';$('worldKicker').textContent='RIFT GATE '+String(i+1).padStart(2,'0')+' / '+games.length;$('worldName').textContent=q.name;$('worldIntro').textContent=q.intro;$('questName').textContent=q.quest;$('questText').textContent=q.text;$('launchGame').disabled=false;$('claimFragment').disabled=!(s.launched&&s.returned);$('returnNote').textContent=s.launched?(s.returned?'You are back. Claim the fragment to unlock the next portal.':'Your game has opened in a new tab. Finish the quest, then return to this tab.'):'Enter the game, complete the objective and come back for the fragment.';$('worldModal').classList.add('open')}
 function closeWorldModal(){portalModalOpen=false;$('worldModal').classList.remove('open')}
-function launchWorld(){const q=games[s.index];s.launched=true;s.returned=false;save();$('launchGame').textContent='GAME OPENED ↗';$('returnNote').textContent='Game opened in a new tab. Complete the objective, return here and press I’M BACK.';let w=window.open(q.href,'_blank','noopener');if(!w)showToast('POP-UP BLOCKED? ALLOW NEW TABS FOR CYBER.');$('claimFragment').disabled=true;if(!$('markReturned')){const b=document.createElement('button');b.id='markReturned';b.className='btn secondary';b.textContent='I’M BACK';$('claimFragment').parentElement.insertBefore(b,$('claimFragment'));b.onclick=()=>{s.returned=true;save();$('claimFragment').disabled=false;$('returnNote').textContent='Ready. Claim your fragment to teleport to the next world.'}}else $('markReturned').style.display='inline-block';}
+function launchWorld(){const q=games[s.index];s.launched=true;s.returned=false;s.gameId=q.id;save();$('launchGame').textContent='ENTERING WORLD…';$('returnNote').textContent='Your unique quest appears inside the game. Complete it to be pulled back automatically.';closeWorldModal();location.assign(q.href+'?cyberQuest='+encodeURIComponent(q.id));}
 function claimFragment(){if(!s.launched||!s.returned)return;s.done.push(s.index);s.index++;s.launched=false;s.returned=false;save();closeWorldModal();if(s.index>=games.length){s.phase='finalRift';save();flash(()=>{buildPortalHub();setObjective('CHAPTER 04 · THE FINAL BREACH','WALK INTO THE CENTRAL RIFT');showToast('ALL FRAGMENTS RECOVERED. THE ADMINISTRATOR IS EXPOSED.')});return}
  flash(()=>{buildPortalHub();setObjective('RIFT RUN · '+String(s.index+1).padStart(2,'0')+' / '+games.length,'ENTER THE NEXT WORLD PORTAL');showToast('FRAGMENT RECOVERED · NEXT PORTAL ACTIVATED')})}
 function enterFinalRift(){flash(()=>{s.phase='boss';s.playerHP=100;s.bossHP=100;s.nextAttack=Date.now()+2200;save();buildBossArena();$('bossHud').style.display='block';$('bossActions').style.display='flex';$('prompt').style.display='none';setObjective('FINAL CHAPTER · ADMINISTRATOR','DEFEAT THE ADMINISTRATOR');showToast('NO MORE PORTALS. FINISH THIS.')})}
@@ -283,7 +283,32 @@ document.addEventListener('mousemove',e=>{if(document.pointerLockElement===$('wo
 window.addEventListener('blur',()=>{if(s&&s.launched){s.leftGame=true;save()}});
 window.addEventListener('focus',()=>{if(s&&s.launched){s.returned=true;save();if($('worldModal').classList.contains('open')){$('claimFragment').disabled=false;$('returnNote').textContent='Welcome back. Claim the fragment to open the next portal.'}}});
 window.addEventListener('resize',resize);
-function init(){if(!startRenderer())return;buildCity();const old=readSave();if(old&&old.phase!=='won'&&old.phase!=='menu')$('resumeBtn').style.display='inline-block';animate()}
+function processQuestReturn(){
+ const params=new URLSearchParams(location.search),id=params.get('questReturn'),abandoned=params.get('questAbandoned');
+ if(!id&&!abandoned)return false;
+ const saved=readSave();if(!saved)return false;s=saved;
+ if(abandoned){if(!s.launched||s.gameId!==abandoned)return false;s.launched=false;s.returned=false;s.gameId=null;s.phase='portalHub';save();history.replaceState({},'',location.pathname);return 'abandoned'}
+ const q=games[s.index],progress=(()=>{try{return JSON.parse(localStorage.getItem('cyber_collision_active_quest_v1')||'null')}catch(e){return null}})();
+ if(!q||q.id!==id||!s.launched||s.gameId!==id||!progress||progress.id!==id||!progress.done)return false;
+ if(!Array.isArray(s.done))s.done=[];if(!s.done.includes(id))s.done.push(id);
+ s.index++;s.launched=false;s.returned=false;s.gameId=null;s.phase=s.index>=games.length?'finalRift':'portalHub';save();
+ try{localStorage.removeItem('cyber_collision_active_quest_v1')}catch(e){}
+ history.replaceState({},'',location.pathname);return 'complete';
+}
+function showEventHud(){$('startScreen').style.display='none';$('topHud').style.display='flex';$('hudStats').style.display='flex';$('controlsHint').style.display='block'}
+function init(){
+ if(!startRenderer())return;
+ const returned=processQuestReturn();
+ if(returned){
+  showEventHud();
+  if(returned==='complete'){
+   buildPortalHub();setObjective('FRAGMENT SECURED · '+s.done.length+' / '+games.length,'RIFT CHAIN ACTIVATED');showToast('FRAGMENT RECOVERED · NEXT WORLD IS LOCKING IN');
+   if(s.index<games.length){const token=s.index;setTimeout(()=>{if(!s||s.phase!=='portalHub'||s.index!==token)return;const next=games[s.index];s.launched=true;s.gameId=next.id;save();location.assign(next.href+'?cyberQuest='+encodeURIComponent(next.id))},2300)}
+   else{setObjective('CHAPTER 04 · THE FINAL BREACH','WALK INTO THE CENTRAL RIFT');showToast('ALL NINE FRAGMENTS RECOVERED. THE FINAL GATE IS OPEN.')}
+  }else{buildPortalHub();setObjective('QUEST PAUSED','RETURN TO THE ACTIVE GAME PORTAL');showToast('QUEST PAUSED · THE PORTAL IS WAITING')}
+ }else{buildCity();const old=readSave();if(old&&old.phase!=='won'&&old.phase!=='menu')$('resumeBtn').style.display='inline-block'}
+ animate();
+}
 init();
 })();
 </script>
