@@ -1,10 +1,11 @@
 /* CYBER offline shell — resilient startup without hijacking game pages */
-const CACHE_NAME='cyber-app-v13';
+const CACHE_NAME='cyber-app-v14';;
 const APP_SHELL=[
  '/hardwood-legends/index.html',
  '/hardwood-legends/manifest.webmanifest',
  '/hardwood-legends/cyber-icon.svg',
- '/hardwood-legends/cyber-2027-modern.css'
+ '/hardwood-legends/cyber-2027-modern.css',
+ '/hardwood-legends/cyber-2027-home-redesign.css'
 ];
 const HOME_PATHS=['/hardwood-legends/','/hardwood-legends/index.html'];
 self.addEventListener('install',event=>{
