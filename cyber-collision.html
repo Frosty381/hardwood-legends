@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070914"><meta name="description" content="CYBER Collision — a fully 3D cross-world story event.">
+<title>CYBER COLLISION — The Worlds Are Breaking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#65eaff;--violet:#a47aff;--pink:#ff659e;--ink:#070914;--panel:#0a1020}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:#f5f7ff;font-family:"DM Sans",sans-serif}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 40%,#02030a88 100%);z-index:1}
+#topHud{position:fixed;top:0;left:0;right:0;z-index:5;display:none;justify-content:space-between;align-items:flex-start;padding:18px 22px;pointer-events:none}
+.hudBrand{font:900 23px "Barlow Condensed";letter-spacing:.2em;text-shadow:0 2px 15px #000}.hudBrand span{color:var(--cyan)}
+.hudMission{max-width:min(430px,54vw);padding:11px 15px;border:1px solid #8beeff44;border-radius:9px;background:#070b18bd;backdrop-filter:blur(12px);text-align:right}
+.hudMission small{display:block;color:var(--cyan);font-size:9px;font-weight:900;letter-spacing:.2em}
+.hudMission strong{display:block;margin-top:4px;font:800 21px "Barlow Condensed";text-transform:uppercase}
+.hudStats{position:fixed;top:78px;left:22px;z-index:5;display:none;gap:8px;pointer-events:none}
+.statChip{padding:7px 10px;border:1px solid #ffffff26;border-radius:7px;background:#080d1bbd;color:#cbd6eb;font-size:10px;font-weight:800;letter-spacing:.08em}
+#timer{color:#ffdc8d}
+#prompt{position:fixed;left:50%;bottom:102px;transform:translateX(-50%);z-index:7;display:none;align-items:center;gap:10px;padding:10px 14px;border:1px solid #75eaff66;border-radius:9px;background:#070b18e8;box-shadow:0 10px 35px #0008;white-space:nowrap}
+#prompt kbd{border:1px solid #8defff88;border-radius:5px;padding:4px 7px;color:var(--cyan);font:900 12px "DM Sans"}
+#prompt span{font-size:11px;font-weight:900;letter-spacing:.08em}
+#controlsHint{position:fixed;left:22px;bottom:20px;z-index:5;display:none;padding:9px 12px;border:1px solid #ffffff1c;border-radius:8px;background:#070b18b5;color:#aebbd1;font-size:10px;line-height:1.6;pointer-events:none}
+#touch{position:fixed;left:16px;bottom:18px;z-index:8;display:none;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,43px);gap:5px}
+.touchBtn{border:1px solid #91eaff66;border-radius:9px;background:#081322c9;color:#e8fbff;font-size:15px;font-weight:900;touch-action:none;user-select:none}
+.touchBtn[data-key="w"]{grid-column:2}.touchBtn[data-key="a"]{grid-column:1;grid-row:2}.touchBtn[data-key="s"]{grid-column:2;grid-row:2}.touchBtn[data-key="d"]{grid-column:3;grid-row:2}
+#mobileActions{position:fixed;right:15px;bottom:19px;z-index:8;display:none;gap:7px;flex-direction:column}
+#mobileActions button{min-width:83px;padding:12px 10px}
+.actionBtn{border:1px solid #85eaff77;border-radius:9px;background:#091426e8;color:white;font-weight:900;font-size:10px;letter-spacing:.08em}
+#startScreen,#endScreen{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:flex-start;padding:clamp(24px,7vw,100px);background:linear-gradient(90deg,#03050ded 0%,#050815c9 42%,#05081522 100%)}
+.startContent{width:min(700px,100%);text-shadow:0 5px 32px #000}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:.28em;font-weight:900;text-transform:uppercase}
+.heroTitle{font:900 clamp(72px,12vw,154px)/.77 "Barlow Condensed";letter-spacing:-.035em;text-transform:uppercase;margin:22px 0}
+.heroTitle span{display:block;color:var(--cyan);text-shadow:0 0 38px #55d8ff55}
+.lead{max-width:535px;color:#c1c9db;font-size:14px;line-height:1.8}
+.startActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{border:1px solid #70eaff77;border-radius:8px;padding:13px 18px;background:linear-gradient(110deg,#8b5df0,#5367df);color:white;font-size:10px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px #0005;transition:transform .18s,filter .18s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}.btn.secondary{background:#ffffff0c;border-color:#ffffff40;color:#e2e8f6}.btn:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.disclaimer{max-width:560px;margin-top:18px;color:#7f8da9;font-size:10px;line-height:1.7}
+#storyBox{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);z-index:9;width:min(760px,calc(100% - 32px));display:none;padding:18px 20px;border:1px solid #77eaff66;border-radius:12px;background:linear-gradient(120deg,#070d1bea,#17112ce8);box-shadow:0 18px 60px #000b;backdrop-filter:blur(14px)}
+#storyBox .speaker{font-size:9px;color:var(--cyan);font-weight:900;letter-spacing:.22em}
+#storyText{font-size:14px;line-height:1.7;color:#edf3ff;margin:7px 0 12px}
+#worldModal{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:20px;background:#02040bd9;backdrop-filter:blur(9px)}
+#worldModal.open{display:flex}
+.modalCard{width:min(530px,100%);padding:27px;border:1px solid #7ceaff66;border-radius:16px;background:radial-gradient(ellipse at 100% 0%,#31235c,#101426 55%,#090d19);box-shadow:0 30px 100px #000c}
+.modalCard .kicker{font-size:9px;color:var(--cyan);letter-spacing:.23em;font-weight:900}
+.modalCard h2{font:900 clamp(36px,7vw,55px)/.9 "Barlow Condensed";text-transform:uppercase;margin:13px 0}
+.modalCard p{font-size:12px;line-height:1.8;color:#b9c4d8}
+.questRule{margin:17px 0;padding:14px;border:1px solid #ffffff20;border-radius:9px;background:#ffffff07}
+.questRule small{font-size:9px;color:#a88cff;letter-spacing:.17em;font-weight:900}.questRule strong{display:block;font:800 22px "Barlow Condensed";margin:5px 0}
+.modalActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+#returnNote{color:#8deecb;font-size:10px;margin-top:12px;min-height:16px}
+#bossHud{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:8;display:none;width:min(700px,calc(100% - 30px));padding:14px;border:1px solid #a17aff66;border-radius:12px;background:#070a18cf;backdrop-filter:blur(12px)}
+#bossHud .bossTitle{text-align:center;font:900 26px "Barlow Condensed";letter-spacing:.13em}
+.bossBars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.barLabel{display:flex;justify-content:space-between;font-size:9px;font-weight:900;letter-spacing:.1em;color:#dce5f6}
+.barTrack{height:8px;border-radius:9px;background:#ffffff20;overflow:hidden;margin-top:5px}
+.barFill{height:100%;width:100%;transition:width .25s;background:linear-gradient(90deg,#57dfff,#9b79ff)}
+#adminBar{background:linear-gradient(90deg,#a45cff,#ff5b98)}
+#bossActions{position:fixed;right:22px;bottom:24px;z-index:8;display:none;gap:9px}
+#bossActions .btn{min-width:118px}
+#toast{position:fixed;left:50%;top:24%;transform:translate(-50%,-10px);z-index:15;opacity:0;pointer-events:none;padding:12px 18px;border:1px solid #6deaff77;border-radius:9px;background:#07101feF;color:#e9fbff;font:900 12px "DM Sans";letter-spacing:.1em;text-align:center;transition:.35s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#flash{position:fixed;inset:0;z-index:14;background:#c8fbff;opacity:0;pointer-events:none}
+#flash.go{animation:flashGo .75s ease both}
+@keyframes flashGo{0%{opacity:0}24%{opacity:.92}100%{opacity:0}}
+@media(max-width:700px){
+ #topHud{padding:12px}.hudMission{max-width:63vw}.hudMission strong{font-size:17px}
+ .hudStats{top:70px;left:12px;flex-wrap:wrap}
+ #controlsHint{display:none!important}#touch,#mobileActions{display:grid}
+ #mobileActions{display:flex}#prompt{bottom:150px;max-width:90vw;white-space:normal}
+ #bossHud{top:10px}.bossBars{gap:8px}#bossActions{right:12px;bottom:12px;flex-direction:column}
+ #startScreen,#endScreen{align-items:flex-end;padding:25px 20px;background:linear-gradient(0deg,#03050df7 0%,#050815d9 40%,#05081522 100%)}
+ .heroTitle{font-size:clamp(68px,18vw,108px)}.lead{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}#toast{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="Interactive 3D CYBER Collision event world"></canvas><div id="vignette"></div>
+<div id="topHud"><div class="hudBrand">C<span>YBER</span> / COLLISION</div><div class="hudMission"><small id="missionKicker">CHAPTER 01</small><strong id="missionTitle">WALK TO THE COMPLEX</strong></div></div>
+<div class="hudStats"><div class="statChip" id="fragmentCount">FRAGMENTS 0 / 9</div><div class="statChip" id="timer">BREACH WINDOW 10:00</div></div>
+<div id="prompt"><kbd>E</kbd><span id="promptText">INTERACT</span></div>
+<div id="controlsHint">WASD · MOVE &nbsp; MOUSE · LOOK &nbsp; E · INTERACT<br>CLICK THE WORLD TO CAPTURE YOUR MOUSE</div>
+<div id="touch"><button class="touchBtn" data-key="w">▲</button><button class="touchBtn" data-key="a">◀</button><button class="touchBtn" data-key="s">▼</button><button class="touchBtn" data-key="d">▶</button></div>
+<div id="mobileActions"><button class="actionBtn" id="touchInteract">INTERACT</button></div>
+<div id="startScreen"><div class="startContent"><div class="eyebrow">CYBER ORIGINAL STORY EVENT · FULL 3D EXPERIENCE</div><h1 class="heroTitle">THE WORLDS<br>ARE <span>BREAKING.</span></h1><p class="lead">The Administrator has opened the gates. Walk through the city, find the hidden control room, cross the portals between game worlds and take back CYBER in the final fight.</p><div class="startActions"><button class="btn" id="startBtn">ENTER THE COLLISION</button><button class="btn secondary" id="resumeBtn" style="display:none">RESUME EVENT</button><a class="btn secondary" href="index.html">BACK TO CYBER</a></div><p class="disclaimer">A live, browser-rendered 3D adventure. Keyboard: WASD + mouse, E to interact. Touch controls are available on phones and tablets. Game-world objectives are confirmed by the player when returning from each game.</p></div></div>
+<div id="storyBox"><div class="speaker" id="speaker">UNKNOWN VOICE</div><p id="storyText"></p><button class="btn" id="storyNext">CONTINUE</button></div>
+<div id="worldModal"><div class="modalCard"><div class="kicker" id="worldKicker">RIFT GATE 01 / 09</div><h2 id="worldName">HARDWOOD LEGENDS</h2><p id="worldIntro"></p><div class="questRule"><small>YOUR UNIQUE MISSION</small><strong id="questName"></strong><p id="questText"></p></div><div class="modalActions"><button class="btn" id="launchGame">ENTER GAME ↗</button><button class="btn secondary" id="claimFragment" disabled>CLAIM FRAGMENT</button><button class="btn secondary" id="closeModal">CLOSE</button></div><div id="returnNote">Complete the objective in the game, then return here to claim the fragment.</div></div></div>
+<div id="bossHud"><div class="bossTitle">THE ADMINISTRATOR</div><div class="bossBars"><div><div class="barLabel"><span>PLAYER</span><span id="playerHpText">100 HP</span></div><div class="barTrack"><div class="barFill" id="playerBar"></div></div></div><div><div class="barLabel"><span>ADMINISTRATOR</span><span id="adminHpText">100 HP</span></div><div class="barTrack"><div class="barFill" id="adminBar"></div></div></div></div></div>
+<div id="bossActions"><button class="btn" id="attackBtn">⚔ ATTACK</button><button class="btn secondary" id="dodgeBtn">↗ DODGE</button></div>
+<div id="endScreen" style="display:none"><div class="startContent"><div class="eyebrow" id="endKicker">SYSTEM RESTORED</div><h1 class="heroTitle" id="endTitle">CYBER IS <span>YOURS.</span></h1><p class="lead" id="endText">The Administrator has fallen. The worlds are free.</p><div class="startActions"><button class="btn" id="restartBtn">PLAY EVENT AGAIN</button><a class="btn secondary" href="index.html">RETURN TO CYBER</a></div></div></div>
+<div id="toast"></div><div id="flash"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{'use strict';
+const SAVE_KEY='cyber_collision_live_v1',$=id=>document.getElementById(id);
+const games=[
+ {name:'MBA 2K 27',href:'game.html',color:0xff8b4b,quest:'THE LAST POSSESSION',text:'Finish a full match and make the clutch play that wins it. Return here after your match to recover the Court Fragment.',intro:'The arena has gone dark. The final possession is the only thing still running.'},
+ {name:'COURTSIDE 27',href:'courtside-27.html',color:0x65eaff,quest:'THE RIVALRY RUN',text:'Complete a courtside challenge and finish with a win. Recover the Rivalry Fragment.',intro:'A rival court has been pulled into the rift. The scoreboard is locked until the challenge is done.'},
+ {name:'LAST STAND',href:'fortnite.html',color:0x92ff79,quest:'HOLD THE LINE',text:'Survive a full wave and eliminate the final enemy squad. Recover the Last Stand Fragment.',intro:'The breach has infected the battlefield. Hold your ground until the last wave is cleared.'},
+ {name:'BASTION DEFENSE',href:'bastion-defense.html',color:0xffc36d,quest:'BREAK THE SIEGE',text:'Defend the core through a wave without letting the base fall. Recover the Bastion Fragment.',intro:'The fortress engines are under attack. Stabilise the core before the gates collapse.'},
+ {name:'VOLLEYBALL LEGENDS',href:'volleyball.html',color:0xff80c5,quest:'THREE-TOUCH COMBO',text:'Complete a rally with a set and a spike, then win the point. Recover the Volley Fragment.',intro:'The net is suspended between two worlds. One perfect rally can power the portal.'},
+ {name:'DUST LINE OPEN RANGE',href:'dust-line-open-range.html',color:0xf1b875,quest:'LOST SIGNAL',text:'Find the signal objective and finish one mission encounter. Recover the Dustline Fragment.',intro:'A distress signal is buried somewhere in the wasteland. Follow it and bring the signal back.'},
+ {name:'DEFLECT — WAVE SURVIVAL',href:'deflect.html',color:0x9f8cff,quest:'PERFECT REFLECTION',text:'Survive a wave and successfully deflect an incoming attack. Recover the Deflect Fragment.',intro:'A hostile pulse is bouncing through the arena. Reflect it back to its source.'},
+ {name:'SHENANIGANS BATTLES',href:'Shenanigans%20Battles.html',color:0xff70a8,quest:'CHAOS CONTROL',text:'Win a battle using a special ability or an environmental move. Recover the Chaos Fragment.',intro:'The physics have gone wild. Turn the chaos against the enemy and seize the fragment.'},
+ {name:'SKY BATTLES',href:'sky-battles.html',color:0x86b8ff,quest:'HIGH ALTITUDE',text:'Win an aerial battle and land safely. Recover the Sky Fragment.',intro:'The last gate floats above the clouds. Claim the victory and bring the final fragment home.'}
+];
+let renderer,scene,camera,clock,player,admin,portals=[],roomPortal=null,finalPortal=null,worldFx=[],projectiles=[],phase='menu',s=null;
+let input={},yaw=Math.PI,playerMoving=false,portalModalOpen=false,dialogueStep=0,bossMode='idle',bossActionUntil=0,dodgeUntil=0,bossLastAttack=0,bossCooldown=0,elapsed=0,toastTimer=0,nearAction=null;
+const v3=(x,y,z)=>new THREE.Vector3(x,y,z);
+function mat(color,rough=.62,metal=.12,emissive=0,emissiveIntensity=1){return new THREE.MeshStandardMaterial({color,roughness:rough,metalness:metal,emissive:emissive,emissiveIntensity:emissiveIntensity})}
+function box(parent,x,y,z,w,h,d,material){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function sphere(parent,x,y,z,r,material,detail=20){const o=new THREE.Mesh(new THREE.SphereGeometry(r,detail,detail),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function cleanScene(){if(scene){scene.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){const list=Array.isArray(o.material)?o.material:[o.material];list.forEach(m=>{if(m.map)m.map.dispose();m.dispose()})}})}scene=new THREE.Scene();worldFx=[];portals=[];roomPortal=null;finalPortal=null;projectiles=[]}
+function makeLabel(text,color){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle='rgba(5,9,22,.78)';x.beginPath();x.roundRect(8,8,496,112,18);x.fill();x.strokeStyle='#'+color.toString(16).padStart(6,'0');x.lineWidth=4;x.stroke();x.fillStyle='#f2f7ff';x.font='900 42px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(text.slice(0,25),256,64);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));sp.scale.set(4.6,1.15,1);return sp}
+function portalShader(color){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{uTime:{value:0},uTint:{value:new THREE.Color(color)}},vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'uniform float uTime;uniform vec3 uTint;varying vec2 vUv;void main(){vec2 p=vUv-.5;float r=length(p);float a=atan(p.y,p.x);float swirl=sin(a*8.0+uTime*2.6+r*25.0)+cos(r*48.0-uTime*2.0);float alpha=smoothstep(.52,.02,r)*.9;float vein=smoothstep(.18,.0,abs(r-.26+sin(a*4.0+uTime)*.035));vec3 col=uTint*(.62+.19*swirl)+vec3(.46,.83,1.0)*vein;gl_FragColor=vec4(col,alpha);}'})}
+function makePortal(parent,color,scale,label){const g=new THREE.Group();const shader=portalShader(color);const disk=new THREE.Mesh(new THREE.CircleGeometry(1.55*scale,64),shader);g.add(disk);const ring=new THREE.Mesh(new THREE.TorusGeometry(1.65*scale,.105*scale,14,90),mat(color,.2,.55,color,.9));g.add(ring);const inner=new THREE.Mesh(new THREE.TorusGeometry(1.39*scale,.035*scale,8,72),mat(0xd9fbff,.18,.35,0x55dfff,1.4));g.add(inner);const base=new THREE.Mesh(new THREE.CylinderGeometry(1.9*scale,2.05*scale,.34,48),mat(0x20283e,.36,.65));base.position.y=-1.9*scale;g.add(base);const glow=new THREE.PointLight(color,18*scale,11*scale);glow.position.set(0,0,1.2);g.add(glow);
+ for(let i=0;i<28;i++){const a=i*Math.PI*2/28,r=(1.6+Math.random()*.7)*scale;const p=sphere(g,Math.cos(a)*r,Math.sin(a)*r,.15,.025*scale,mat(color,.18,.2,color,1.8),8);p.userData.orbit=a;p.userData.radius=r}
+ const spr=makeLabel(label,color);spr.position.set(0,2.25*scale,.05);g.add(spr);g.userData.shader=shader;g.userData.ring=ring;g.userData.color=color;parent.add(g);return g}
+function createCharacter(isAdmin){const g=new THREE.Group(),limbs=[],coat=mat(isAdmin?0x171329:0x123d59,.43,.48),armor=mat(isAdmin?0x302046:0x167c99,.34,.56),trim=mat(isAdmin?0xae52ff:0x64edff,.22,.65,isAdmin?0x6d28ff:0x0a9dcb,1.35),skin=mat(isAdmin?0xb8adca:0xa97758,.72,.05),dark=mat(0x0b1020,.38,.35),glow=mat(isAdmin?0xd85cff:0x70f2ff,.18,.4,isAdmin?0x9b23ff:0x2ad8ff,2);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.39,.72,8,18),coat);torso.position.y=1.45;g.add(torso);
+ const chest=new THREE.Mesh(new THREE.BoxGeometry(.6,.48,.18),armor);chest.position.set(0,1.52,.31);g.add(chest);
+ const chestLine=box(g,0,1.5,.41,.46,.045,.035,trim);
+ const core=sphere(g,0,1.58,.43,.105,glow,16);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.27,24,18),skin);head.position.y=2.22;g.add(head);
+ const helmet=new THREE.Mesh(new THREE.SphereGeometry(.32,24,18,0,Math.PI*2,0,Math.PI*.62),isAdmin?dark:armor);helmet.position.y=2.31;g.add(helmet);
+ const visor=box(g,0,2.22,.285,.39,.085,.055,glow);
+ const jaw=box(g,0,2.04,.24,.27,.08,.12,dark);
+ const pack=box(g,0,1.45,-.36,.48,.62,.26,dark);const packGlow=box(g,0,1.56,-.51,.28,.045,.025,trim);
+ const belt=new THREE.Mesh(new THREE.TorusGeometry(.34,.045,8,28),dark);belt.rotation.x=Math.PI/2;belt.position.y=1.04;g.add(belt);
+ for(const side of [-1,1]){
+  const shoulder=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),armor);shoulder.position.set(side*.47,1.78,0);g.add(shoulder);
+  const shoulderMark=box(g,side*.49,1.82,.1,.2,.06,.25,trim);
+  const arm=new THREE.Group();arm.position.set(side*.49,1.72,0);
+  const upper=new THREE.Mesh(new THREE.CapsuleGeometry(.13,.37,6,12),coat);upper.position.y=-.22;arm.add(upper);
+  const elbow=sphere(arm,0,-.45,.01,.13,armor,12);
+  const fore=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.36,6,12),armor);fore.position.set(0,-.65,.03);arm.add(fore);
+  const wrist=box(arm,0,-.83,.09,.19,.1,.22,trim);const hand=sphere(arm,0,-.94,.1,.105,skin,12);g.add(arm);limbs.push({o:arm,side,kind:'arm'});
+  const leg=new THREE.Group();leg.position.set(side*.2,.91,0);
+  const thigh=new THREE.Mesh(new THREE.CapsuleGeometry(.15,.39,6,12),dark);thigh.position.y=-.22;leg.add(thigh);
+  const knee=sphere(leg,0,-.46,.02,.14,armor,12);
+  const shin=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.4,6,12),coat);shin.position.set(0,-.67,.02);leg.add(shin);
+  const boot=new THREE.Mesh(new THREE.BoxGeometry(.25,.15,.42),dark);boot.position.set(0,-.9,.11);leg.add(boot);const bootGlow=box(leg,0,-.84,.29,.15,.04,.025,trim);g.add(leg);limbs.push({o:leg,side,kind:'leg'});
+ }
+ if(isAdmin){const mantle=new THREE.Mesh(new THREE.ConeGeometry(.67,1.7,5,1,true),dark);mantle.position.set(0,.95,-.39);mantle.rotation.x=-.14;g.add(mantle);for(let side of [-1,1]){const horn=new THREE.Mesh(new THREE.ConeGeometry(.12,.62,8),trim);horn.position.set(side*.24,2.65,-.05);horn.rotation.z=side*-.27;g.add(horn)}const halo=new THREE.Mesh(new THREE.TorusGeometry(.76,.035,10,80),glow);halo.position.y=2.95;halo.rotation.x=Math.PI/2;g.add(halo)}
+ g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});g.userData.limbs=limbs;g.userData.core=core;return g}
+function setBase(bg){cleanScene();scene.background=new THREE.Color(bg);scene.fog=new THREE.FogExp2(bg,.012);camera=new THREE.PerspectiveCamera(54,innerWidth/innerHeight,.1,180);scene.add(new THREE.HemisphereLight(0x9dc8ff,0x181425,1.55));const sun=new THREE.DirectionalLight(0xf0f5ff,3.1);sun.position.set(-8,15,9);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-28;sun.shadow.camera.right=28;sun.shadow.camera.top=28;sun.shadow.camera.bottom=-28;scene.add(sun);const fill=new THREE.PointLight(0x6265ff,34,50);fill.position.set(8,6,-8);scene.add(fill);const floor=new THREE.Mesh(new THREE.PlaneGeometry(220,220),mat(0x111827,.88,.08));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor)}
+function makeGridTexture(){const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');x.fillStyle='#101827';x.fillRect(0,0,512,512);for(let i=0;i<=512;i+=32){x.strokeStyle=i%128===0?'rgba(90,210,255,.22)':'rgba(90,210,255,.07)';x.lineWidth=i%128===0?2:1;x.beginPath();x.moveTo(i,0);x.lineTo(i,512);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(512,i);x.stroke()}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,6);return t}
+function addStars(count=500){const arr=[];for(let i=0;i<count;i++)arr.push((Math.random()-.5)*170,15+Math.random()*65,(Math.random()-.5)*170);const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));const p=new THREE.Points(geo,new THREE.PointsMaterial({color:0x9bdfff,size:.16,transparent:true,opacity:.72}));scene.add(p);worldFx.push(p)}
+function addWindow(parent,x,y,z,w,h,color){const m=mat(color,.28,.2,color,1.5);const o=box(parent,x,y,z,w,h,.035,m);return o}
+function buildCity(){setBase(0x080d1b);const road=box(scene,0,-.04,-9,14,.08,70,mat(0x090e18,.95,.02));const roadGrid=new THREE.Mesh(new THREE.PlaneGeometry(14,70),mat(0x15253a,.8,.12));roadGrid.rotation.x=-Math.PI/2;roadGrid.position.set(0,.012,-9);roadGrid.material.map=makeGridTexture();roadGrid.material.needsUpdate=true;scene.add(roadGrid);
+ for(let side of [-1,1]){box(scene,side*7.25,.13,-9,.42,.26,70,mat(0x34415b,.58,.4));for(let z=20;z>-43;z-=5){box(scene,side*2.9,.015,z,.1,.025,2.4,mat(0x65eaff,.25,.1,0x1c8aaa,1))}}
+ for(let i=0;i<52;i++){const side=i%2?1:-1,x=side*(9+Math.random()*8),z=17-Math.floor(i/2)*2.35,h=7+Math.random()*17,w=2.2+Math.random()*3.6,d=2.5+Math.random()*3.5;
+  const b=box(scene,x,h/2,z,w,h,d,mat(i%4===0?0x25334d:0x121b2d,.78,.2));box(scene,x,h+.12,z,w*.78,.24,d*.82,mat(0x303d5c,.48,.45));
+  for(let yy=1.1;yy<h-1;yy+=1.35)for(let xx=-1;xx<=1;xx++)addWindow(scene,x+xx*w*.29,yy,z+d/2+.025,.3,.48,(i+Math.floor(yy))%5===0?0x55dcff:0x574a9d);
+  if(i%3===0){const sign=box(scene,x,h*.58,z+d/2+.09,w*.48,.65,.08,mat(0x0c2439,.35,.3,0x153d68,1));}
+ }
+ for(let i=0;i<14;i++){const pole=new THREE.Group();pole.position.set(i%2?6.1:-6.1,0,18-i*4.7);scene.add(pole);box(pole,0,2.4,0,.08,4.8,.08,mat(0x4a5a75,.35,.7));const arm=box(pole,i%2?-.48:.48,4.7,0,1,.08,.08,mat(0x4a5a75,.35,.7));const lamp=sphere(pole,i%2?-.9:.9,4.65,0,.16,mat(0x72eaff,.16,.2,0x40cfff,2),12);const light=new THREE.PointLight(0x5bcfff,4,9);light.position.copy(lamp.position);pole.add(light)}
+ const tower=box(scene,0,8,-30,9,16,5,mat(0x202b46,.44,.5));box(scene,0,15.9,-30,10,.5,6,mat(0x45506f,.28,.7));for(let i=-2;i<=2;i++)addWindow(scene,i*1.45,10,-27.43,.52,3.8,0x6b5aff);
+ const door=box(scene,0,2.2,-27.35,3.5,4.4,.32,mat(0x080f20,.3,.75,0x163a63,1.2));box(scene,-1.85,2.2,-27.2,.12,4.8,.16,mat(0x69eaff,.2,.4,0x31cfff,2));box(scene,1.85,2.2,-27.2,.12,4.8,.16,mat(0x69eaff,.2,.4,0x31cfff,2));
+ const label=makeLabel('ADMINISTRATOR COMPLEX',0x65eaff);label.position.set(0,5.3,-27);label.scale.set(7,.9,1);scene.add(label);
+ player=createCharacter(false);player.position.set(0,0,16);player.rotation.y=yaw;scene.add(player);admin=createCharacter(true);admin.position.set(0,0,-42);admin.visible=false;scene.add(admin);addStars(650);
+ camera.position.set(0,5,24);camera.lookAt(0,1,-1)
+}
+function screenTexture(title,accent){const c=document.createElement('canvas');c.width=512;c.height=320;const x=c.getContext('2d');const grd=x.createLinearGradient(0,0,512,320);grd.addColorStop(0,'#111f3b');grd.addColorStop(1,'#251744');x.fillStyle=grd;x.fillRect(0,0,512,320);x.strokeStyle='#'+accent.toString(16).padStart(6,'0');x.lineWidth=5;x.strokeRect(12,12,488,296);x.fillStyle='#e9f7ff';x.font='900 30px Arial';x.fillText(title,28,58);for(let i=0;i<7;i++){x.fillStyle=i%2?'#3a4c78':'#1c6e8d';x.fillRect(28,90+i*28,120+(i*43)%300,9)}x.fillStyle='#'+accent.toString(16).padStart(6,'0');x.beginPath();for(let i=0;i<8;i++){const xx=25+i*65,yy=280-Math.sin(i*1.1)*40;x.lineTo(xx,yy)}x.stroke();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function buildAdminRoom(withPortal=false){setBase(0x070713);scene.fog=new THREE.Fog(0x070713,.018,58);const roomFloor=new THREE.Mesh(new THREE.PlaneGeometry(34,42),mat(0x10172a,.6,.44));roomFloor.rotation.x=-Math.PI/2;roomFloor.position.set(0,.02,-3);scene.add(roomFloor);for(let side of [-1,1]){box(scene,side*17,5,-3,.7,10,42,mat(0x151a2d,.5,.55));for(let z=-20;z<16;z+=7){const col=box(scene,side*14.3,5,z,.65,10,.65,mat(0x303957,.32,.72));const strip=box(scene,side*14.3,5,z+.35,.12,8,.08,mat(0x7955ff,.2,.3,0x5f35ff,1.8));}}
+ box(scene,0,10,-3,34,.6,42,mat(0x16172a,.5,.55));box(scene,0,5,17,34,10,.7,mat(0x172037,.5,.55));box(scene,0,5,-24,34,10,.7,mat(0x151a31,.5,.55));
+ const floorLine=box(scene,0,.07,-3,1.1,.035,38,mat(0x58dfff,.22,.3,0x28bfff,1.7));
+ for(let i=0;i<9;i++){const x=(i-4)*3.55;box(scene,x,6.2,-22.7,3.15,4.5,.3,mat(0x222741,.35,.65));const screen=new THREE.Mesh(new THREE.PlaneGeometry(2.8,3.9),new THREE.MeshBasicMaterial({map:screenTexture(games[i].name,games[i].color)}));screen.position.set(x,6.2,-22.48);scene.add(screen)}
+ for(let i=0;i<6;i++){const light=new THREE.PointLight(i%2?0x7e56ff:0x4cdfff,12,15);light.position.set((i-2.5)*4.7,7,-4);scene.add(light)}
+ const platform=new THREE.Mesh(new THREE.CylinderGeometry(3.4,4,.65,64),mat(0x22233d,.35,.7));platform.position.set(0,.2,-6);scene.add(platform);const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,2),mat(0xb34cff,.18,.5,0x802cff,2));orb.position.set(0,3.2,-6);scene.add(orb);worldFx.push(orb);
+ for(let i=0;i<5;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.6+i*.45,.025,8,64),mat(0x9d6bff,.2,.4,0x713cff,1.4));ring.position.set(0,3.2,-6);ring.rotation.x=Math.PI/2+i*.22;scene.add(ring);worldFx.push(ring)}
+ player=createCharacter(false);player.position.set(0,0,12);player.rotation.y=yaw;scene.add(player);
+ admin=createCharacter(true);admin.position.set(0,0,-8);admin.rotation.y=0;scene.add(admin);addStars(260);
+ if(withPortal){roomPortal=makePortal(scene,0x62eaff,1.8,'MULTIVERSE GATE');roomPortal.position.set(0,2.3,-17.2);roomPortal.rotation.y=0}
+ camera.position.set(0,5,20);camera.lookAt(0,1,-1)
+}
+function makePreview(parent,i,color){const m=mat(color,.35,.42,.12,1.2);if(i===0||i===4){const ball=sphere(parent,0,0,.2,.43,m,24);const seam=new THREE.Mesh(new THREE.TorusGeometry(.44,.018,6,40),mat(0x14151c,.35,.1));seam.position.z=.2;parent.add(seam);return}
+ if(i===1){const base=new THREE.Mesh(new THREE.TorusGeometry(.42,.055,8,28),m);base.position.set(0,.1,.2);parent.add(base);box(parent,0,-.25,.2,.08,.6,.08,m);box(parent,0,-.55,.2,.6,.08,.35,m);return}
+ if(i===2){const shield=new THREE.Mesh(new THREE.ConeGeometry(.54,.9,5),m);shield.position.set(0,0,.15);shield.rotation.z=Math.PI;parent.add(shield);return}
+ if(i===3){for(let x=-1;x<=1;x++)box(parent,x*.34,-.1,.15,.24,.72,.35,m);box(parent,0,.33,.15,1,.2,.38,m);return}
+ if(i===5){for(let x=-1;x<=1;x++)box(parent,x*.42,-.1,.1,.22,1+Math.random()*.45,.3,m);return}
+ if(i===6){const disc=new THREE.Mesh(new THREE.TorusGeometry(.5,.15,10,36),m);disc.position.z=.15;parent.add(disc);return}
+ if(i===7){for(let j=0;j<5;j++){const c=box(parent,(Math.random()-.5)*.8,(Math.random()-.5)*.8,.2,.23,.23,.23,m);c.rotation.set(Math.random(),Math.random(),Math.random());}return}
+ const wing1=box(parent,-.28,0,.15,.48,.12,.18,m),wing2=box(parent,.28,0,.15,.48,.12,.18,m);wing1.rotation.z=.5;wing2.rotation.z=-.5;const star=new THREE.Mesh(new THREE.OctahedronGeometry(.35),m);star.position.z=.3;parent.add(star)}
+function buildPortalHub(){setBase(0x080716);scene.fog=new THREE.FogExp2(0x080716,.009);const base=new THREE.Mesh(new THREE.CylinderGeometry(24,24,.65,96),mat(0x11142a,.45,.7));base.position.y=-.35;base.receiveShadow=true;scene.add(base);const floor=new THREE.Mesh(new THREE.CircleGeometry(22,96),new THREE.MeshStandardMaterial({map:makeGridTexture(),color:0x727a9c,roughness:.7,metalness:.35}));floor.rotation.x=-Math.PI/2;floor.position.y=.01;scene.add(floor);
+ for(let i=0;i<18;i++){const a=i*Math.PI/9;const p=new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,8,10),mat(0x343657,.34,.7));p.position.set(Math.sin(a)*21,3.5,Math.cos(a)*21);scene.add(p);const lamp=sphere(scene,Math.sin(a)*21,7.7,Math.cos(a)*21,.22,mat(0x72eaff,.2,.2,0x42ccff,2),12);const l=new THREE.PointLight(0x6b54ff,6,8);l.position.copy(lamp.position);scene.add(l)}
+ const center=new THREE.Mesh(new THREE.TorusGeometry(4,.07,10,80),mat(0x4c5f8c,.25,.6,0x394fff,1.2));center.rotation.x=Math.PI/2;center.position.y=.04;scene.add(center);
+ player=createCharacter(false);scene.add(player);addStars(700);
+ for(let i=0;i<games.length;i++){const a=i*Math.PI*2/games.length-Math.PI/2,x=Math.sin(a)*16,z=Math.cos(a)*16;const g=makePortal(scene,games[i].color,1.15,games[i].name);g.position.set(x,2.25,z);g.rotation.y=a+Math.PI;const preview=new THREE.Group();makePreview(preview,i,games[i].color);preview.position.set(0,0,.37);g.add(preview);g.userData.preview=preview;g.userData.worldIndex=i;portals.push(g)}
+ if(s.index<games.length){placeBeforePortal(s.index)}else{player.position.set(0,0,8);player.rotation.y=Math.PI;finalPortal=makePortal(scene,0xc16aff,2.4,'FINAL BREACH');finalPortal.position.set(0,3.1,-8);finalPortal.rotation.y=0}
+ camera.position.set(0,6,14);camera.lookAt(0,1,0)
+}
+function placeBeforePortal(i){const a=i*Math.PI*2/games.length-Math.PI/2;player.position.set(Math.sin(a)*12.2,0,Math.cos(a)*12.2);yaw=a;player.rotation.y=yaw}
+function buildBossArena(){setBase(0x090513);scene.fog=new THREE.FogExp2(0x090513,.008);const floor=new THREE.Mesh(new THREE.CylinderGeometry(16,16,1,96),mat(0x17142b,.36,.75));floor.position.y=-.55;floor.receiveShadow=true;scene.add(floor);const inner=new THREE.Mesh(new THREE.CircleGeometry(12,96),new THREE.MeshStandardMaterial({map:makeGridTexture(),color:0x756b98,metalness:.4,roughness:.56}));inner.rotation.x=-Math.PI/2;inner.position.y=-.035;scene.add(inner);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6,x=Math.sin(a)*12,z=Math.cos(a)*12;const p=box(scene,x,3,z,.7,6,.7,mat(0x282344,.28,.8));const strip=box(scene,x,3,z,.75,.06,.75,mat(0xb55cff,.2,.4,0x952fff,1.8));const light=new THREE.PointLight(0x9e44ff,9,12);light.position.set(x,4,z);scene.add(light)}
+ const reactor=new THREE.Mesh(new THREE.IcosahedronGeometry(2.2,2),mat(0x9a43ef,.16,.5,0x6d24ff,2.6));reactor.position.set(0,6,-7);scene.add(reactor);worldFx.push(reactor);for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(3+i*.55,.035,8,70),mat(0xb16dff,.18,.5,0x762aff,2));r.position.set(0,6,-7);r.rotation.x=i*.7;scene.add(r);worldFx.push(r)}
+ player=createCharacter(false);player.position.set(0,0,7);player.rotation.y=Math.PI;scene.add(player);admin=createCharacter(true);admin.position.set(0,0,-5);admin.rotation.y=0;scene.add(admin);addStars(600);
+ camera.position.set(0,5.5,16);camera.lookAt(0,1.5,0)
+}
+function startRenderer(){if(!window.THREE){$('startScreen').querySelector('.lead').textContent='The 3D engine did not load. Refresh the page and check your connection.';return false}
+ renderer=new THREE.WebGLRenderer({canvas:$('world'),antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.13;clock=new THREE.Clock();return true}
+function startEvent(){s={phase:'city',index:0,done:[],started:Date.now(),launched:false,returned:false,playerHP:100,bossHP:100};yaw=Math.PI;save();$('startScreen').style.display='none';$('topHud').style.display='flex';$('hudStats').style.display='flex';$('controlsHint').style.display='block';buildCity();setObjective('CHAPTER 01 · THE CITY','WALK TO THE ADMINISTRATOR COMPLEX');showToast('THE CITY IS UNSTABLE. FIND THE GLOWING ENTRANCE.');$('world').focus()}
+function resumeEvent(){const saved=readSave();if(!saved)return startEvent();s=saved;$('startScreen').style.display='none';$('topHud').style.display='flex';$('hudStats').style.display='flex';$('controlsHint').style.display='block';if(s.phase==='city')buildCity();else if(s.phase==='adminRoom')buildAdminRoom(false);else if(s.phase==='roomPortal')buildAdminRoom(true);else if(s.phase==='portalHub'||s.phase==='finalRift')buildPortalHub();else if(s.phase==='boss')buildBossArena();else return startEvent();refreshHud();showToast('EVENT RESUMED · YOUR FRAGMENTS ARE SAFE')}
+function readSave(){try{return JSON.parse(localStorage.getItem(SAVE_KEY)||'null')}catch(e){return null}}
+function save(){if(s){try{localStorage.setItem(SAVE_KEY,JSON.stringify(s))}catch(e){}}}
+function setObjective(k,t){$('missionKicker').textContent=k;$('missionTitle').textContent=t}
+function showToast(text){$('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function flash(callback){$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');setTimeout(callback,260)}
+function refreshHud(){if(!s)return;$('fragmentCount').textContent='FRAGMENTS '+s.done.length+' / '+games.length;const left=Math.max(0,600-Math.floor((Date.now()-s.started)/1000));$('timer').textContent='BREACH WINDOW '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');if(left===0)$('timer').textContent='BREACH WINDOW EXPIRED';}
+function enterAdminRoom(){flash(()=>{s.phase='adminRoom';save();buildAdminRoom(false);setObjective('CHAPTER 02 · THE CONTROL ROOM','FIND THE ADMINISTRATOR');showToast('THE DOORS LOCK BEHIND YOU. SOMETHING IS WAITING INSIDE.')})}
+function beginDialogue(){phase='dialogue';s.phase='dialogue';dialogueStep=0;save();$('storyBox').style.display='block';showDialogue()}
+const lines=[
+ ['THE ADMINISTRATOR','You made it all the way here. I wondered when someone would notice the worlds were changing.'],
+ ['THE ADMINISTRATOR','Every game is connected. Every portal feeds this control room. I am taking control of the entire CYBER network.'],
+ ['YOU','You are not taking our worlds.'],
+ ['THE ADMINISTRATOR','Then come and stop me. The gates are open. Try to keep up.']
+];
+function showDialogue(){const line=lines[dialogueStep];$('speaker').textContent=line[0];$('storyText').textContent=line[1];$('storyNext').textContent=dialogueStep===lines.length-1?'OPEN THE RIFT →':'CONTINUE'}
+function endDialogue(){ $('storyBox').style.display='none';phase='roomPortal';s.phase='roomPortal';save();buildAdminRoom(true);setObjective('CHAPTER 03 · THE FIRST PORTAL','WALK THROUGH THE MULTIVERSE GATE');showToast('THE ADMINISTRATOR HAS OPENED THE FIRST PORTAL.')}
+function openWorldModal(i){const q=games[i];portalModalOpen=true;$('worldKicker').textContent='RIFT GATE '+String(i+1).padStart(2,'0')+' / '+games.length;$('worldName').textContent=q.name;$('worldIntro').textContent=q.intro;$('questName').textContent=q.quest;$('questText').textContent=q.text;$('launchGame').disabled=false;$('claimFragment').disabled=!(s.launched&&s.returned);$('returnNote').textContent=s.launched?(s.returned?'You are back. Claim the fragment to unlock the next portal.':'Your game has opened in a new tab. Finish the quest, then return to this tab.'):'Enter the game, complete the objective and come back for the fragment.';$('worldModal').classList.add('open')}
+function closeWorldModal(){portalModalOpen=false;$('worldModal').classList.remove('open')}
+function launchWorld(){const q=games[s.index];s.launched=true;s.returned=false;save();$('launchGame').textContent='GAME OPENED ↗';$('returnNote').textContent='Game opened in a new tab. Complete the objective, return here and press I’M BACK.';let w=window.open(q.href,'_blank','noopener');if(!w)showToast('POP-UP BLOCKED? ALLOW NEW TABS FOR CYBER.');$('claimFragment').disabled=true;if(!$('markReturned')){const b=document.createElement('button');b.id='markReturned';b.className='btn secondary';b.textContent='I’M BACK';$('claimFragment').parentElement.insertBefore(b,$('claimFragment'));b.onclick=()=>{s.returned=true;save();$('claimFragment').disabled=false;$('returnNote').textContent='Ready. Claim your fragment to teleport to the next world.'}}}
+function claimFragment(){if(!s.launched||!s.returned)return;s.done.push(s.index);s.index++;s.launched=false;s.returned=false;save();closeWorldModal();if(s.index>=games.length){s.phase='finalRift';save();flash(()=>{buildPortalHub();setObjective('CHAPTER 04 · THE FINAL BREACH','WALK INTO THE CENTRAL RIFT');showToast('ALL FRAGMENTS RECOVERED. THE ADMINISTRATOR IS EXPOSED.')});return}
+ flash(()=>{buildPortalHub();setObjective('RIFT RUN · '+String(s.index+1).padStart(2,'0')+' / '+games.length,'ENTER THE NEXT WORLD PORTAL');showToast('FRAGMENT RECOVERED · NEXT PORTAL ACTIVATED')})}
+function enterFinalRift(){flash(()=>{s.phase='boss';s.playerHP=100;s.bossHP=100;s.nextAttack=Date.now()+2200;save();buildBossArena();$('bossHud').style.display='block';$('bossActions').style.display='flex';$('prompt').style.display='none';setObjective('FINAL CHAPTER · ADMINISTRATOR','DEFEAT THE ADMINISTRATOR');showToast('NO MORE PORTALS. FINISH THIS.')})}
+function bossHud(){ $('playerHpText').textContent=s.playerHP+' HP';$('adminHpText').textContent=s.bossHP+' HP';$('playerBar').style.width=s.playerHP+'%';$('adminBar').style.width=s.bossHP+'%'}
+function bossAttack(){if(!s||s.phase!=='boss'||Date.now()<bossCooldown)return;bossCooldown=Date.now()+850;bossMode='playerAttack';bossActionUntil=Date.now()+650;s.bossHP=Math.max(0,s.bossHP-(18+Math.floor(Math.random()*10)));bossHud();const slash=new THREE.Mesh(new THREE.TorusGeometry(1.15,.06,8,50,Math.PI*1.25),mat(0x70efff,.15,.5,0x55ddff,2.8));slash.position.set(0,2,-1.9);slash.rotation.y=Math.PI/2;scene.add(slash);worldFx.push(slash);setTimeout(()=>{if(s&&s.phase==='boss'&&s.bossHP<=0)winBoss();else if(s&&s.phase==='boss')enemyAttack()},480);if(s.bossHP<=0)setTimeout(winBoss,500)}
+function bossDodge(){if(!s||s.phase!=='boss')return;dodgeUntil=Date.now()+1000;bossMode='dodge';bossActionUntil=dodgeUntil;const side=Math.random()<.5?-1:1;player.userData.dodgeSide=side;showToast('DODGE!')}
+function enemyAttack(){if(!s||s.phase!=='boss'||s.bossHP<=0)return;bossMode='adminAttack';bossActionUntil=Date.now()+800;const start=admin.position.clone().add(v3(0,1.8,.6)),end=player.position.clone().add(v3(0,1.3,0));const mesh=sphere(scene,start.x,start.y,start.z,.35,mat(0xe18aff,.16,.35,0xa12cff,3),20);const light=new THREE.PointLight(0xc04bff,8,8);mesh.add(light);projectiles.push({mesh,start,end,t:0});s.nextAttack=Date.now()+3300}
+function winBoss(){if(!s||s.phase!=='boss')return;s.phase='won';save();bossMode='victory';$('bossHud').style.display='none';$('bossActions').style.display='none';$('endKicker').textContent='SYSTEM RESTORED';$('endTitle').innerHTML='CYBER IS <span>YOURS.</span>';$('endText').textContent='The Administrator has fallen. Every portal is stable again. The worlds belong to their players.';$('endScreen').style.display='flex';showToast('ADMINISTRATOR DEFEATED')}
+function loseBoss(){if(!s||s.phase!=='boss')return;$('bossHud').style.display='none';$('bossActions').style.display='none';$('endKicker').textContent='SIGNAL LOST';$('endTitle').innerHTML='THE ADMIN <span>WINS.</span>';$('endText').textContent='The Administrator overwhelmed you. Retry the final battle and take back the network.';$('restartBtn').textContent='RETRY FINAL FIGHT';$('endScreen').style.display='flex'}
+function retryBoss(){ $('endScreen').style.display='none';$('restartBtn').textContent='PLAY EVENT AGAIN';s.phase='boss';s.playerHP=100;s.bossHP=100;s.nextAttack=Date.now()+2000;bossMode='idle';buildBossArena();$('bossHud').style.display='block';$('bossActions').style.display='flex';bossHud()}
+function restartEvent(){localStorage.removeItem(SAVE_KEY);$('endScreen').style.display='none';$('bossHud').style.display='none';$('bossActions').style.display='none';$('startScreen').style.display='flex';$('resumeBtn').style.display='none';phase='menu';s=null;buildCity()}
+function distance(a,b){return Math.hypot(a.x-b.x,a.z-b.z)}
+function updatePrompt(){let text='';nearAction=null;if(!s||portalModalOpen||phase==='dialogue'||s.phase==='boss'||s.phase==='won'||s.phase==='menu'){$('prompt').style.display='none';return}
+ if(s.phase==='city'&&distance(player.position,{x:0,z:-24.8})<4){text='ENTER THE ADMINISTRATOR COMPLEX';nearAction='cityDoor'}
+ else if(s.phase==='adminRoom'&&distance(player.position,admin.position)<3.5){text='SPEAK TO THE ADMINISTRATOR';nearAction='admin'}
+ else if(s.phase==='roomPortal'&&roomPortal&&distance(player.position,roomPortal.position)<4.1){text='STEP THROUGH THE FIRST RIFT';nearAction='roomPortal'}
+ else if(s.phase==='portalHub'&&s.index<games.length&&portals[s.index]&&distance(player.position,portals[s.index].position)<4.4){text='ENTER '+games[s.index].name.toUpperCase()+' PORTAL';nearAction='worldPortal'}
+ else if(s.phase==='finalRift'&&finalPortal&&distance(player.position,finalPortal.position)<5){text='ENTER THE FINAL BREACH';nearAction='finalRift'}
+ if(text){$('promptText').textContent=text;$('prompt').style.display='flex'}else $('prompt').style.display='none'}
+function interact(){if(!s||!nearAction)return;if(nearAction==='cityDoor')enterAdminRoom();if(nearAction==='admin')beginDialogue();if(nearAction==='roomPortal'){s.phase='portalHub';save();flash(()=>{buildPortalHub();setObjective('CHAPTER 03 · THE PORTAL CHAMBER','FIND THE FIRST GAME WORLD');showToast('NINE GATES. NINE FRAGMENTS. MOVE OUT.')})}if(nearAction==='worldPortal')openWorldModal(s.index);if(nearAction==='finalRift')enterFinalRift()}
+function updateMovement(dt){if(!s||portalModalOpen||phase==='dialogue'||['menu','boss','won'].includes(s.phase))return;let forward=(input.w||input.arrowup?1:0)-(input.s||input.arrowdown?1:0),strafe=(input.d?1:0)-(input.a?1:0);if(input.arrowleft)yaw+=dt*1.9;if(input.arrowright)yaw-=dt*1.9;if(!forward&&!strafe){playerMoving=false;return}playerMoving=true;const f=v3(Math.sin(yaw),0,Math.cos(yaw)),r=v3(Math.cos(yaw),0,-Math.sin(yaw)),move=f.multiplyScalar(forward).add(r.multiplyScalar(strafe));if(move.lengthSq()>1)move.normalize();const speed=7.3;player.position.x+=move.x*speed*dt;player.position.z+=move.z*speed*dt;player.rotation.y=yaw;
+ if(s.phase==='city'){player.position.x=THREE.MathUtils.clamp(player.position.x,-5.4,5.4);player.position.z=THREE.MathUtils.clamp(player.position.z,-27,18)}
+ else if(s.phase==='adminRoom'||s.phase==='roomPortal'){player.position.x=THREE.MathUtils.clamp(player.position.x,-12,12);player.position.z=THREE.MathUtils.clamp(player.position.z,-20,14)}
+ else if(s.phase==='portalHub'||s.phase==='finalRift'){player.position.x=THREE.MathUtils.clamp(player.position.x,-20,20);player.position.z=THREE.MathUtils.clamp(player.position.z,-20,20)}
+}
+function updateCharacter(dt,t){if(player){const ls=player.userData.limbs||[];ls.forEach(l=>{const phaseT=t*9+(l.side<0?Math.PI:0);l.o.rotation.x=playerMoving?Math.sin(phaseT)*(l.kind==='leg'?.62:.4):THREE.MathUtils.damp(l.o.rotation.x,0,8,dt)});if(player.userData.core)player.userData.core.material.emissiveIntensity=1.4+Math.sin(t*3)*.5}
+ if(admin){admin.position.y=admin.position.y*.94+Math.sin(t*1.6)*.035;admin.rotation.y+=Math.sin(t*.5)*.0008;if(admin.userData.core)admin.userData.core.material.emissiveIntensity=1.5+Math.sin(t*2.1)*.6}
+ if(s&&s.phase==='boss'&&player&&admin){const p=THREE.MathUtils.clamp(1-(bossActionUntil-Date.now())/700,0,1);if(bossMode==='playerAttack'){player.position.z=7-Math.sin(p*Math.PI)*1.5;const arm=player.userData.limbs.find(l=>l.kind==='arm'&&l.side===1);if(arm)arm.o.rotation.x=-1.5+Math.sin(p*Math.PI)*.4}else if(bossMode==='dodge'){const side=player.userData.dodgeSide||1;player.position.x=side*.9*Math.sin(p*Math.PI);player.position.y=Math.sin(p*Math.PI)*.65;player.rotation.z=side*.35*Math.sin(p*Math.PI)}else if(bossMode==='adminAttack'){const arm=admin.userData.limbs.find(l=>l.kind==='arm'&&l.side===1);if(arm)arm.o.rotation.x=-1.3+Math.sin(p*Math.PI)*.5}else if(bossMode==='victory'){admin.position.y-=dt*1.6;admin.rotation.z+=dt*.6}else{player.position.x=0;player.position.y=0;player.position.z=7;player.rotation.z=0;const arm=player.userData.limbs.find(l=>l.kind==='arm'&&l.side===1);if(arm)arm.o.rotation.x=0}}
+}
+function updateCamera(dt){if(!player||!camera)return;let targetPos,targetLook;if(s&&s.phase==='dialogue'){const step=dialogueStep;if(step===0){targetPos=admin.position.clone().add(v3(5,3.2,7));targetLook=admin.position.clone().add(v3(0,1.5,0))}else if(step===1){targetPos=admin.position.clone().add(v3(-5,2.9,5));targetLook=admin.position.clone().add(v3(0,1.4,0))}else{targetPos=player.position.clone().add(v3(4,3,6));targetLook=admin.position.clone().add(v3(0,1.6,0))}}
+ else if(s&&s.phase==='boss'){targetPos=player.position.clone().add(v3(0,5,12));targetLook=admin.position.clone().add(v3(0,1.3,0))}
+ else{const f=v3(Math.sin(yaw),0,Math.cos(yaw));targetPos=player.position.clone().sub(f.multiplyScalar(7)).add(v3(0,4.3,0));targetLook=player.position.clone().add(v3(0,1.35,0))}
+ camera.position.lerp(targetPos,.09);camera.lookAt(targetLook)}
+function tick(dt,t){if(!scene||!renderer)return;updateMovement(dt);updateCharacter(dt,t);if(admin&&s&&s.phase==='city'&&player.position.z<-17){admin.visible=true;admin.position.set(0,0,-41)}if(admin&&s&&s.phase!=='boss'&&s.phase!=='city')admin.visible=true;
+ worldFx.forEach(o=>{if(o.userData.shader)o.userData.shader.uniforms.uTime.value=t;if(o.geometry&&o.geometry.type==='IcosahedronGeometry'){o.rotation.x+=dt*.24;o.rotation.y+=dt*.38}if(o.geometry&&o.geometry.type==='TorusGeometry'){o.rotation.z+=dt*.18}if(o.userData.orbit!==undefined){const a=o.userData.orbit+t*.65;o.position.x=Math.cos(a)*o.userData.radius;o.position.y=Math.sin(a)*o.userData.radius}});
+ portals.forEach((p,i)=>{if(p.userData.shader)p.userData.shader.uniforms.uTime.value=t;if(p.userData.preview){p.userData.preview.rotation.y=t*.45;if(i===s?.index){p.userData.ring.material.emissiveIntensity=1.8+Math.sin(t*4)*.8}else p.userData.ring.material.emissiveIntensity=.55}});
+ if(s&&s.phase==='boss'&&Date.now()>s.nextAttack&&projectiles.length===0)enemyAttack();
+ projectiles.forEach((p,i)=>{p.t+=dt/0.72;const k=Math.min(1,p.t);p.mesh.position.lerpVectors(p.start,p.end,k);p.mesh.scale.setScalar(1+Math.sin(k*Math.PI)*.35);if(k>=1){if(Date.now()>dodgeUntil&&s&&s.phase==='boss'){s.playerHP=Math.max(0,s.playerHP-18);bossHud();if(s.playerHP<=0){loseBoss()}}scene.remove(p.mesh);p.mesh.geometry.dispose();p.mesh.material.dispose();projectiles.splice(i,1)}});
+ if(s&&s.phase==='boss'&&bossMode!=='victory'&&Date.now()>bossActionUntil)bossMode='idle';
+ if(s&&s.phase!=='menu')refreshHud();updatePrompt();updateCamera(dt);renderer.render(scene,camera)}
+function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.045);elapsed+=dt;tick(dt,elapsed)}
+function resize(){if(!renderer||!camera)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65))}
+$('startBtn').onclick=()=>{if(!renderer)return;startEvent()};
+$('resumeBtn').onclick=()=>resumeEvent();
+$('storyNext').onclick=()=>{dialogueStep++;if(dialogueStep<lines.length)showDialogue();else endDialogue()};
+$('launchGame').onclick=launchWorld;$('claimFragment').onclick=claimFragment;$('closeModal').onclick=closeWorldModal;
+$('touchInteract').onclick=interact;$('attackBtn').onclick=bossAttack;$('dodgeBtn').onclick=bossDodge;
+$('restartBtn').onclick=()=>{if(s&&s.phase==='boss')retryBoss();else restartEvent()};
+$('touch').querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();input[k]=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>input[k]=false))});
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright','shift','f','e'].includes(k))e.preventDefault();input[k]=true;if(k==='e'&&!e.repeat)interact();if(k==='f'&&s&&s.phase==='boss')bossAttack();if(k==='shift'&&s&&s.phase==='boss')bossDodge()});
+document.addEventListener('keyup',e=>input[e.key.toLowerCase()]=false);
+$('world').addEventListener('click',()=>{if(s&&s.phase!=='menu'&&document.pointerLockElement!==$('world')&&innerWidth>760){try{$('world').requestPointerLock()}catch(e){}}});
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===$('world')&&s&&!portalModalOpen&&s.phase!=='boss'&&s.phase!=='dialogue')yaw-=e.movementX*.0024});
+window.addEventListener('blur',()=>{if(s&&s.launched){s.leftGame=true;save()}});
+window.addEventListener('focus',()=>{if(s&&s.launched&&$('worldModal').classList.contains('open')){s.returned=true;save();$('claimFragment').disabled=false;$('returnNote').textContent='Welcome back. Claim the fragment to open the next portal.'}});
+window.addEventListener('resize',resize);
+function init(){if(!startRenderer())return;buildCity();const old=readSave();if(old&&old.phase!=='won'&&old.phase!=='menu')$('resumeBtn').style.display='inline-block';animate()}
+init();
+})();
+</script>
+</body></html>
