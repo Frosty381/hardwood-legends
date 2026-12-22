@@ -1,11 +1,9 @@
 /* CYBER offline shell — resilient startup without hijacking game pages */
-const CACHE_NAME='cyber-app-v10';
+const CACHE_NAME='cyber-app-v11';
 const APP_SHELL=[
  '/hardwood-legends/index.html',
  '/hardwood-legends/manifest.webmanifest',
- '/hardwood-legends/cyber-icon.svg',
- '/hardwood-legends/cyber-collision.html',
- '/hardwood-legends/cyber-collision-quest.js'
+ '/hardwood-legends/cyber-icon.svg'
 ];
 const HOME_PATHS=['/hardwood-legends/','/hardwood-legends/index.html'];
 self.addEventListener('install',event=>{
@@ -23,31 +21,6 @@ self.addEventListener('activate',event=>{
   await Promise.all(keys.filter(key=>key.startsWith('cyber-app-')&&key!==CACHE_NAME).map(key=>caches.delete(key)));
   await self.clients.claim();
  })());
-});
-self.addEventListener('fetch',event=>{
- const request=event.request;
- if(request.method==='GET'){
-  const url=new URL(request.url);
-  if(request.mode==='navigate'&&url.origin===self.location.origin&&url.pathname==='/hardwood-legends/fortnite.html'&&url.searchParams.get('cyberQuest')==='laststand'){
-   event.respondWith((async()=>{
-    const upstream=await fetch(request);
-    if(!upstream||!upstream.ok)return upstream;
-    let source=await upstream.text();
-    const winHook="if(win){$('et').textContent='VICTORY ROYALE';";
-    if(source.includes(winHook))source=source.replace(winHook,"if(win){window.dispatchEvent(new CustomEvent('cyber:quest-progress',{detail:{type:'victory',value:1}}));$('et').textContent='VICTORY ROYALE';");
-    const questScript='<script src="cyber-collision-quest.js"></script>';
-    if(!source.includes(questScript)){
-     const pos=source.toLowerCase().lastIndexOf('</body>');
-     if(pos>=0)source=source.slice(0,pos)+questScript+'\n'+source.slice(pos);
-    }
-    const headers=new Headers(upstream.headers);
-    headers.delete('content-length');headers.delete('content-encoding');
-    headers.set('cache-control','no-store');
-    return new Response(source,{status:upstream.status,statusText:upstream.statusText,headers});
-   })());
-   return;
-  }
- }
 });
 self.addEventListener('fetch',event=>{
  const request=event.request;
