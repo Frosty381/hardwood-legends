@@ -278,7 +278,7 @@ document.addEventListener('keyup',e=>input[e.key.toLowerCase()]=false);
 $('world').addEventListener('click',()=>{if(s&&s.phase!=='menu'&&document.pointerLockElement!==$('world')&&innerWidth>760){try{$('world').requestPointerLock()}catch(e){}}});
 document.addEventListener('mousemove',e=>{if(document.pointerLockElement===$('world')&&s&&!portalModalOpen&&s.phase!=='boss'&&s.phase!=='dialogue')yaw-=e.movementX*.0024});
 window.addEventListener('blur',()=>{if(s&&s.launched){s.leftGame=true;save()}});
-window.addEventListener('focus',()=>{if(s&&s.launched&&$('worldModal').classList.contains('open')){s.returned=true;save();$('claimFragment').disabled=false;$('returnNote').textContent='Welcome back. Claim the fragment to open the next portal.'}});
+window.addEventListener('focus',()=>{if(s&&s.launched){s.returned=true;save();if($('worldModal').classList.contains('open')){$('claimFragment').disabled=false;$('returnNote').textContent='Welcome back. Claim the fragment to open the next portal.'}}});
 window.addEventListener('resize',resize);
 function init(){if(!startRenderer())return;buildCity();const old=readSave();if(old&&old.phase!=='won'&&old.phase!=='menu')$('resumeBtn').style.display='inline-block';animate()}
 init();
