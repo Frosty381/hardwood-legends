@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const SUPABASE_URL='https://izixnrbnmqurmmywxefu.supabase.co';
 const SUPABASE_KEY='sb_publishable_At7uz5tej6TPjrpOlh26Hw__uZ3zece';
-let client=null,ownPresence=null,currentUser=null,rotateTimer=null,slideIndex=0,slides=[];
+let client=null,ownPresence=null,currentUser=null,pendingProfileId=null,rotateTimer=null,slideIndex=0,slides=[];
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('cyber-reduced-motion');
 const safeName=s=>String(s||'').trim();
 function initials(name){const n=safeName(name);return (n.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('')||'G').toUpperCase();}
@@ -46,8 +46,10 @@ async function startPresence(user,profile){
  });
 }
 function setUser(user){
+ if(user&&currentUser?.id===user.id&&(pendingProfileId===user.id||ownPresence))return;
  currentUser=user||null;
  if(!user){
+  pendingProfileId=null;
   setAvatar('Guest Player','');
   if($('cyberTopName'))$('cyberTopName').textContent='GUEST PLAYER';
   if($('cyberTopHandle'))$('cyberTopHandle').textContent='Sign in to connect your profile';
@@ -56,6 +58,7 @@ function setUser(user){
   renderXP();
   return;
  }
+ pendingProfileId=user.id;
  let metadata=user.user_metadata||{};
  let name=safeName(metadata.display_name||metadata.full_name||metadata.name)||safeName(user.email?.split('@')[0])||'CYBER PLAYER';
  let photo=metadata.avatar_url||metadata.picture||metadata.photo_url||'';
@@ -74,7 +77,7 @@ function setUser(user){
     name=label;
    }
    startPresence(user,data||{});
-  }).catch(()=>startPresence(user,{}));
+  }).catch(()=>{if(currentUser?.id===user.id){pendingProfileId=null;startPresence(user,{})}});
  }else status('ONLINE · LOCAL','online');
 }
 function xmlText(value){return String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));}
