@@ -50,7 +50,7 @@ function createStoreChrome(){
  const discover=$('#discover');
  if(discover&&!$('#cyber-library')){
   const section=document.createElement('section');section.id='cyber-library';section.className='cyber-library';
-  section.innerHTML='<div class="wrap"><div class="store-section-head"><div><h2>My Library</h2><p>Your downloaded CYBER games, ready to launch from this device.</p></div><p id="cyberLibraryCount">0 games installed</p></div><div class="cyber-library-list" id="cyberLibraryList"></div></div>';
+  section.innerHTML='<div class="wrap"><div class="store-section-head"><div><h2>My Library</h2><p>Games you have downloaded. The web version is used to launch; some online features still need internet.</p></div><p id="cyberLibraryCount">0 games installed</p></div><div class="cyber-library-list" id="cyberLibraryList"></div></div>';
   discover.parentNode.insertBefore(section,discover);
  }
  const top=$('.cyber-home-top');if(top)top.id='store';
@@ -76,7 +76,7 @@ function renderLibrary(){
 function formatSize(bytes){if(!bytes)return'';return bytes>1024*1024?(bytes/1024/1024).toFixed(1)+' MB':Math.max(1,Math.round(bytes/1024))+' KB'}
 function filenameFor(path){return decodeURIComponent(path.split('/').pop()||'cyber-game.html').replace(/[^\w .()-]/g,'_')}
 function triggerDownload(url,filename){
- const a=document.createElement('a');a.href=url;a.download=filename;a.rel='noopener';a.style.display='none';document.body.append(a);a.click();a.remove();
+ const a=document.createElement('a');a.href=url;a.download=filename;a.rel='noopener';a.dataset.cyberFileDownload='true';a.style.display='none';document.body.append(a);a.click();a.remove();
 }
 async function cacheGame(url,blob){
  if(!('caches'in window))return false;
@@ -117,7 +117,7 @@ function resolveAnchor(anchor){
 document.addEventListener('click',event=>{
  const remove=event.target.closest('[data-remove-game]');
  if(remove){const path=remove.dataset.removeGame;delete installed[path];write(installed);if('caches'in window)caches.open(GAME_CACHE).then(c=>c.delete(new URL(path,location.origin).href)).catch(()=>{});refresh();toast('Removed from My Library. The file in your Downloads folder is not deleted.');return}
- const a=event.target.closest('a[href]');if(!a)return;
+ const a=event.target.closest('a[href]');if(!a||a.dataset.cyberFileDownload==='true')return;
  const g=resolveAnchor(a);if(!g)return;
  if(!installed[g.id]){event.preventDefault();event.stopImmediatePropagation();installGame(g,a)}
 },true);
