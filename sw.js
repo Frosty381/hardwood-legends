@@ -1,5 +1,5 @@
 /* CYBER offline shell — resilient startup without hijacking game pages */
-const CACHE_NAME='cyber-app-v17';
+const CACHE_NAME='cyber-app-v18';
 const APP_SHELL=[
  '/hardwood-legends/index.html',
  '/hardwood-legends/manifest.webmanifest',
@@ -8,7 +8,9 @@ const APP_SHELL=[
  '/hardwood-legends/cyber-2027-home-redesign.css',
  '/hardwood-legends/cyber-white-blue-home.css',
  '/hardwood-legends/cyber-home-experience.js',
- '/hardwood-legends/cyber-luxe-frost.css'
+ '/hardwood-legends/cyber-luxe-frost.css',
+ '/hardwood-legends/cyber-epic-store.css',
+ '/hardwood-legends/cyber-store.js'
 ];
 const HOME_PATHS=['/hardwood-legends/','/hardwood-legends/index.html'];
 self.addEventListener('install',event=>{
@@ -47,6 +49,17 @@ self.addEventListener('fetch',event=>{
    }catch(error){
     const cached=await caches.match('/hardwood-legends/index.html');
     return cached||new Response('CYBER is temporarily unavailable. Check your connection and refresh.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+   }
+  })());
+  return;
+ }
+ /* Installed game pages are network-first and fall back to the saved game file offline. */
+ if(request.mode==='navigate'&&url.pathname.toLowerCase().endsWith('.html')&&!HOME_PATHS.includes(url.pathname)){
+  event.respondWith((async()=>{
+   try{return await fetch(request)}catch(error){
+    const gameCache=await caches.open('cyber-game-downloads-v1');
+    const saved=await gameCache.match(request);
+    return saved||new Response('This game is not available offline yet. Connect to the internet and download it from the CYBER Store first.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
    }
   })());
   return;
