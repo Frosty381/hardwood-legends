@@ -59,7 +59,8 @@ self.addEventListener('fetch',event=>{
    try{return await fetch(request)}catch(error){
     const gameCache=await caches.open('cyber-game-downloads-v1');
     const saved=await gameCache.match(request);
-    return saved||new Response('This game is not available offline yet. Connect to the internet and download it from the CYBER Store first.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    if(saved)return saved;
+    throw error;
    }
   })());
   return;
