@@ -1,7 +1,7 @@
 /* CYBER home experience: rotating world spotlight, account card and own online presence */
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const SUPABASE_URL='https://izixnrbnmqurmwyxefu.supabase.co';
+const SUPABASE_URL='https://izixnrbnmqurmmywxefu.supabase.co';
 const SUPABASE_KEY='sb_publishable_At7uz5tej6TPjrpOlh26Hw__uZ3zece';
 let client=null,ownPresence=null,currentUser=null,rotateTimer=null,slideIndex=0,slides=[];
 const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('cyber-reduced-motion');
