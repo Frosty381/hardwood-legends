@@ -178,7 +178,7 @@ function mkBlob(){const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({col
  g.add(mz,ls);return{g,mz,ls,hp:2,cd:2,charge:0,tx:0,tz:0,sp:0,lava:true}}
 function addE(e,x,z,y){e.g.position.set(x,LY+y,z);e.tx=x;e.tz=z;e.sp=0;e.cd=1+Math.random()*3;S.add(e.g);enemies.push(e)}
 function spawnRoom(){wave=16;banner('WAVE 16');[[-9,-33],[9,-33],[-9,-39],[9,-39]].forEach(([x,z])=>addE(mkEnemy(),x,z,0));[[-7,-27],[7,-27],[-4.5,-41.5],[4.5,-41.5]].forEach(([x,z])=>addE(mkBlob(),x,z,-.3))}
-function beastDead(){hp=100;score+=2250;LS=2;bt=0;bl=0;mon.st='dead';mon.g.visible=false;spRow.visible=false;bullets.forEach(b=>S.remove(b.m));bullets.length=0;
+function beastDead(){window.dispatchEvent(new CustomEvent('cyber:quest-progress',{detail:{type:'beast',value:1}}));hp=100;score+=2250;LS=2;bt=0;bl=0;mon.st='dead';mon.g.visible=false;spRow.visible=false;bullets.forEach(b=>S.remove(b.m));bullets.length=0;
  const wm=new THREE.MeshLambertMaterial({color:0x2a2e40});
  [[-16.25,8,27.5,16],[16.25,8,27.5,16],[0,11,5,10]].forEach(([x,y,w,h])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,2),wm);m.position.set(x,LY+y,-22);LG.add(m)});
  door=new THREE.Mesh(new THREE.BoxGeometry(5,6,1.6),new THREE.MeshLambertMaterial({color:0x7a3a2a,emissive:0x331100}));door.position.set(0,LY+3,-22);LG.add(door);
@@ -252,4 +252,5 @@ let shieldLock=false;
 </script><script src="cyber-player.js"></script>
 <script src="cyber-device.js"></script>
 <script src="cyber-admin.js"></script>
+<script src="cyber-collision-quest.js"></script>
 </body></html>
