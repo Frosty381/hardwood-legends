@@ -23,25 +23,23 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 })();
 
-/* CYBER COLLISION TEASER — escalating fractures, no story spoilers */
-(()=>{'use strict';
-const start=Date.parse('2026-12-22T12:00:00+10:30'),origin=Date.parse('2026-12-21T22:00:00+10:30');
+/* CYBER COLLISION LIVE EVENT — homepage entry point */
+(()=>{
+'use strict';
 const header=document.querySelector('header');
 if(header&&!document.querySelector('.cyber-collision-teaser')){
- const bar=document.createElement('a');bar.className='cyber-collision-teaser';bar.href='cyber-collision.html';bar.innerHTML='<span>⚠ SIGNAL ANOMALY DETECTED</span><b>SOMETHING IS COMING · 22 DEC · 12:00 PM ADELAIDE</b><span>INVESTIGATE ↗</span>';
- bar.style.cssText='display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(90deg,#15152a,#24203d,#15152a);border-bottom:1px solid #9d75ff77;color:#f4f2ff;text-decoration:none;font:800 10px "DM Sans";letter-spacing:.12em;position:relative;z-index:4';
- bar.querySelector('span').style.color='#68e7ff';header.insertAdjacentElement('afterend',bar);
+ const bar=document.createElement('a');
+ bar.className='cyber-collision-teaser';
+ bar.href='cyber-collision.html';
+ bar.innerHTML='<span>⚡ THE COLLISION IS LIVE</span><b>NINE GAME WORLDS · ONE ADMINISTRATOR · YOUR MOVE</b><span>ENTER THE 3D EVENT ↗</span>';
+ bar.style.cssText='display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;padding:13px 18px;background:linear-gradient(100deg,#090f20,#252052 48%,#101a2d);border-top:1px solid #65eaff66;border-bottom:1px solid #a47aff88;color:#f5f7ff;text-decoration:none;font:900 10px "DM Sans";letter-spacing:.13em;position:relative;z-index:9;box-shadow:0 7px 30px #0005';
+ bar.querySelector('span').style.color='#65eaff';
+ bar.querySelector('span:last-child').style.color='#c9b8ff';
+ bar.addEventListener('mouseenter',()=>bar.style.filter='brightness(1.2)');
+ bar.addEventListener('mouseleave',()=>bar.style.filter='none');
+ header.insertAdjacentElement('afterend',bar);
 }
-const pulseStyle=document.createElement('style');pulseStyle.textContent='@keyframes cyberRiftPulse{0%,68%{opacity:.94}76%{opacity:0}88%{opacity:0}100%{opacity:.94}}@media(prefers-reduced-motion:reduce){svg{animation:none!important}}';document.head.append(pulseStyle);
-const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-svg.setAttribute('viewBox','0 0 1000 700');svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('aria-hidden','true');
-svg.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:7;pointer-events:none;opacity:.94;animation:cyberRiftPulse 8s ease-in-out infinite;will-change:opacity';
-const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('fill','none');g.setAttribute('stroke','#c9efff');g.setAttribute('stroke-width','2.4');g.setAttribute('filter','drop-shadow(0 0 3px #8deaff)');svg.append(g);document.body.append(svg);
-function draw(){g.replaceChildren();const elapsed=Math.max(0,Date.now()-origin);const hubs=Math.min(18,8+Math.floor(elapsed/(35*60*1000)));for(let i=0;i<hubs;i++){const x=55+(i*137)%900,y=45+(i*211)%610;for(let ray=0;ray<9;ray++){const angle=(Math.PI*2*ray/9)+(i*.37),len=95+(i*29+ray*41)%190,dx=Math.cos(angle),dy=Math.sin(angle),mx=x+dx*len*.55+Math.sin(ray*3+i)*22,my=y+dy*len*.55+Math.cos(ray*2+i)*18,ex=x+dx*len,ey=y+dy*len;const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${x} ${y} L${mx} ${my} L${ex} ${ey}`);p.setAttribute('stroke-width',ray%3===0?'3.6':'2.1');g.append(p);if(ray%2===0){const b=document.createElementNS('http://www.w3.org/2000/svg','path');const bx=mx-dy*(24+ray*2),by=my+dx*(24+ray*2);b.setAttribute('d',`M${mx} ${my} L${bx} ${by} L${bx-dy*28} ${by+dx*28}`);b.setAttribute('stroke-width','1.7');g.append(b)}}}}
-draw();setInterval(draw,60000);
 })();
-
-
 /* Homepage-only collision rifts and game-character peeks */
 (()=>{'use strict';
 if(!document.querySelector('.hero')&&!document.querySelector('#gameGrid'))return;
