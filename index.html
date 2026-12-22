@@ -398,59 +398,62 @@ html.motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important
 </head>
 <body>
 
-<header>
+<header class="cyber-site-header">
 <div class="wrap nav">
 <a class="brand" href="#"><span class="logo">C</span>CYBER</a>
-<nav class="navlinks">
+<nav class="navlinks" aria-label="Main navigation">
 <a href="#discover">Discover</a>
 <a href="#categories">Categories</a>
 <a href="#about">About</a>
-
-<a href="updates.html">What's New</a>
-<a href="social.html">Friends &amp; Chat</a>
-<a href="submit-game.html">Submit a game</a>
 </nav>
-<div class="navright"><button class="btn" id="cyber-install-btn" type="button" hidden>Install app</button><a class="btn" href="submit-game.html">Submit game</a><a class="btn" href="social.html">Friends</a><a class="btn" href="updates.html">What's New</a><button class="btn" id="accountBtn">Sign in</button></div>
+<div class="header-edition"><span class="header-edition-dot"></span> 2027 EDITION</div>
 </div>
 </header>
 
 <main>
-<section class="hero">
-<div class="wrap">
-<div class="hero-inner">
-<div class="refresh-chip"><i></i> CYBER 2027 REFRESH · MADE FOR YOUR NEXT SESSION</div>
-<div class="eyebrow">One account. A world of games.</div>
-<h1>FIND YOUR NEXT <span>OBSESSION.</span></h1>
-<p>A fresh 2027 look for your gaming universe. Discover new worlds, jump back into your favourites and keep your CYBER identity connected in one place. Pick your next game and get straight into it.</p>
-<div class="actions">
-<a class="btn primary" href="#discover">Explore games &nbsp; ↘</a>
-<button class="btn" id="heroAccount">Create free account</button>
+<section class="cyber-home-top" aria-label="CYBER home">
+<div class="wrap cyber-home-top-grid">
+<section class="cyber-spotlight" aria-label="Featured games">
+<div class="spotlight-heading">
+<div><span class="spotlight-kicker">THE CYBER UNIVERSE</span><h1>YOUR NEXT WORLD <span>STARTS HERE.</span></h1></div>
+<div class="spotlight-edition"><i></i> 2027 REFRESH</div>
 </div>
-<div class="hero-stats">
-<div><b>One profile</b>One connected identity</div>
-<div><b>More worlds</b>Fresh games to discover</div>
-<div><b>Your next level</b>Play. Earn. Repeat.</div>
+<div class="spotlight-frame" id="cyberSpotlight" data-slide-index="0">
+<div class="spotlight-art-host" id="cyberSpotlightArt" aria-hidden="true"></div>
+<div class="spotlight-shade"></div>
+<div class="spotlight-copy">
+<div class="spotlight-game-type" id="cyberSpotlightType">FEATURED WORLD · CYBER ORIGINAL</div>
+<h2 id="cyberSpotlightTitle">MBA 2K 27</h2>
+<p id="cyberSpotlightDescription">Jump into your next game. Discover worlds, build your identity and keep your progress connected.</p>
+<a class="spotlight-play" id="cyberSpotlightPlay" href="#discover">PLAY THIS GAME <span>↗</span></a>
+</div>
+<div class="spotlight-footer">
+<div class="spotlight-dots" id="cyberSpotlightDots" aria-label="Choose featured game"></div>
+<div class="spotlight-count" id="cyberSpotlightCount">01 / 09</div>
+<div class="spotlight-arrows"><button type="button" id="cyberSpotlightPrev" aria-label="Previous game">←</button><button type="button" id="cyberSpotlightNext" aria-label="Next game">→</button></div>
 </div>
 </div>
-<div class="hero-motion-layer" aria-hidden="true">
-  <i class="motion-shape shape-ring"></i><i class="motion-shape shape-diamond"></i>
-  <i class="motion-shape shape-orb"></i><i class="motion-shape shape-line"></i>
-  <i class="motion-shape shape-ring ring-two"></i>
+<div class="spotlight-refresh-note"><span>✦</span> WE DID A REFRESH FOR 2027 FOR YOU <i></i> NEW LOOK · SAME CYBER WORLDS</div>
+</section>
+<aside class="cyber-player-panel" aria-label="Player profile and shortcuts">
+<div class="player-panel-head"><div><span class="player-panel-kicker">YOUR CYBER SPACE</span><h2>PLAYER HUB</h2></div><span class="player-panel-spark">✦</span></div>
+<button class="cyber-account-trigger" id="accountBtn" type="button" aria-label="Open your CYBER account">
+<span class="cyber-profile-avatar" id="cyberTopAvatar"><img id="cyberTopPhoto" alt="" hidden><span id="cyberTopInitials">G</span></span>
+<span class="cyber-profile-copy"><strong id="cyberTopName">GUEST PLAYER</strong><small id="cyberTopHandle">Sign in to connect your profile</small><em class="cyber-profile-status" id="cyberTopStatus" data-state="offline"><i></i><span id="cyberTopStatusText">OFFLINE</span></em></span>
+<span class="cyber-account-chevron">↗</span>
+</button>
+<div class="player-panel-stats">
+<div><span>YOUR LEVEL</span><strong id="cyberSideLevel">LVL 1</strong></div>
+<div><span>YOUR XP</span><strong id="cyberSideXP">0 XP</strong></div>
 </div>
-<div class="hero-showcase" aria-hidden="true">
-  <div class="showcase-glow"></div>
-  <div class="feature-portrait nba-portrait">
-    <div class="portrait-top"><span>COURTSIDE</span><b>NBA STARS</b></div>
-    <div class="portrait-player"><i class="player-head"></i><i class="player-body"></i><i class="player-arm left"></i><i class="player-arm right"></i><i class="player-leg left"></i><i class="player-leg right"></i><i class="player-ball"></i></div>
-    <div class="portrait-bottom"><strong>OWN THE COURT</strong><span>SPORTS · 3D BASKETBALL</span></div>
-  </div>
-  <div class="feature-portrait royale-portrait">
-    <div class="portrait-top"><span>DROP IN</span><b>BATTLE ROYALE</b></div>
-    <div class="portrait-player royale-player"><i class="player-head"></i><i class="player-body"></i><i class="player-arm left"></i><i class="player-arm right"></i><i class="player-leg left"></i><i class="player-leg right"></i><i class="player-visor"></i></div>
-    <div class="portrait-bottom"><strong>LAST ONE STANDING</strong><span>LAST STAND · ACTION</span></div>
-  </div>
-  <div class="showcase-chip">WELCOME TO CYBER<b>GAME ON. LEVEL UP.</b></div>
+<div class="player-panel-actions">
+<a href="social.html"><span class="panel-action-icon">◎</span><span><b>Friends</b><small>Players &amp; chat</small></span><span class="panel-action-arrow">↗</span></a>
+<a href="updates.html"><span class="panel-action-icon">✦</span><span><b>What's new</b><small>Latest updates</small></span><span class="panel-action-arrow">↗</span></a>
+<a href="submit-game.html"><span class="panel-action-icon">＋</span><span><b>Submit a game</b><small>Share your creation</small></span><span class="panel-action-arrow">↗</span></a>
+<button id="cyber-install-btn" type="button" hidden><span class="panel-action-icon">↓</span><span><b>Install CYBER</b><small>Get the app</small></span><span class="panel-action-arrow">↗</span></button>
 </div>
+<button class="player-panel-join" id="heroAccount" type="button">SIGN IN OR CREATE YOUR ACCOUNT <span>→</span></button>
+</aside>
 </div>
 </section>
 <section class="cyber-quickbar" aria-label="CYBER quick actions"><div class="wrap quickbar-inner">
