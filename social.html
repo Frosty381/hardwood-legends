@@ -80,6 +80,14 @@ footer{padding:25px 0 40px;color:#737d93;font-size:10px}
 .call-overlay .danger{background:#a92f49;color:#fff;border-color:#a92f49}
 @media(max-width:600px){.call-card{padding:16px}.call-videos{grid-template-columns:1fr}.call-videos #localVideo{width:45%;justify-self:end;margin-top:-75px;position:relative}.call-videos video{max-height:280px}}
 @media(max-width:760px){.wrap{width:calc(100% - 24px)}header{height:64px}.grid2{grid-template-columns:1fr}.chatlayout{grid-template-columns:1fr}.chatlist{max-height:210px;overflow:auto}.chatwindow{min-height:420px}.messages{max-height:350px}.identity small{display:none}.navright .btn{padding:9px 10px;font-size:9px}.hero{padding-top:27px}}
+
+/* CYBER friend presence indicators */
+.presence-tag{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:8px;font-weight:900;letter-spacing:.1em;color:#98a6ba}
+.presence-tag i{width:7px;height:7px;border-radius:50%;background:#98a6ba;box-shadow:0 0 0 3px #98a6ba20}
+.presence-tag.online{color:#54dfa7}.presence-tag.online i{background:#36d69a;box-shadow:0 0 0 3px #36d69a22,0 0 10px #36d69a70}
+.presence-tag.offline{color:#8d9bb0}.presence-tag.offline i{background:#98a6ba}
+.presence-tag.unknown{color:#d7a34c}.presence-tag.unknown i{background:#dfad50;box-shadow:0 0 0 3px #dfad5022}
+.chatpick .presence-tag{display:flex;margin-top:4px}
 </style>
 </head>
 <body>
@@ -201,6 +209,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const initials=s=>(String(s||'?').trim().charAt(0)||'?').toUpperCase();
 const fmt=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 let me=null,myProfile=null,requests=[],friends=[],blocked=[],profileMap={},activeFriend=null,chatChannel=null;
+let myPresenceChannel=null,presenceWatchers=new Map(),onlineFriends=new Set(),unknownPresence=new Set();
 let messageCache=[];
 let friendCallChannels={};
 let currentCall=null,incomingCall=null,peerConnection=null,localCallStream=null;
@@ -210,7 +219,10 @@ let callTimeout=null;
 function status(id,t,err){const el=$(id);if(!el)return;el.textContent=t||'';el.className=err?'notice error':'muted';}
 function switchPane(name){document.querySelectorAll('.tab[data-pane]').forEach(b=>b.classList.toggle('active',b.dataset.pane===name));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+name));}
 function displayName(p){return p.display_name&&p.display_name.trim()?p.display_name:p.username;}
-function profileCard(p,actions){return '<div class="usercard"><div class="userleft"><div class="avatar">'+esc(initials(displayName(p)))+'</div><div><div class="username">'+esc(displayName(p))+'</div><div class="handle">@'+esc(p.username)+'</div></div></div><div class="actions">'+actions+'</div></div>';}
+function presenceBadge(p){if(!friends.some(f=>f.id===p.id))return '';const online=onlineFriends.has(p.id),unknown=unknownPresence.has(p.id);const cls=unknown?'unknown':online?'online':'offline';const label=unknown?'STATUS UNKNOWN':online?'ONLINE':'OFFLINE';return '<span class="presence-tag '+cls+'"><i></i>'+label+'</span>';}
+function renderPresenceChanged(){renderFriends();renderChatFriends();}
+function friendIsOnline(id){return onlineFriends.has(id);}
+function profileCard(p,actions){return '<div class="usercard"><div class="userleft"><div class="avatar">'+esc(initials(displayName(p)))+'</div><div><div class="username">'+esc(displayName(p))+'</div><div class="handle">@'+esc(p.username)+'</div>'+presenceBadge(p)+'</div></div><div class="actions">'+actions+'</div></div>';}
 function showSetupHelp(err){
   const msg=String(err&&err.message||err||'');
   if(/cyber_profiles|cyber_friend_requests|cyber_messages|cyber_blocks|cyber_reports|schema cache|relation .* does not exist/i.test(msg)){
@@ -236,11 +248,13 @@ async function startSession(session){
   $('myHandle').textContent='@'+data.username;
   await loadSocialData();
   subscribeRealtime();
+  subscribeOwnPresence();
 }
 function showSignedOut(){
   finishCall(true);
   Object.values(friendCallChannels).forEach(entry=>{try{db.removeChannel(entry.channel);}catch(e){}});
   friendCallChannels={};
+  clearPresenceChannels();
   me=null;myProfile=null;
   if(chatChannel){db.removeChannel(chatChannel);chatChannel=null;}
   $('authWall').style.display='block';$('profileSetup').style.display='none';$('appShell').style.display='none';$('signOut').style.display='none';
@@ -269,6 +283,7 @@ async function loadSocialData(){
   $('friendCount').textContent=String(friends.length);
   $('requestCount').textContent=String(requests.filter(r=>r.status==='pending'&&r.receiver_id===me.id).length);
   renderFriends();renderRequests();renderBlocked();renderChatFriends();
+  syncPresenceWatchers();
   syncFriendCallChannels();
   if(activeFriend&&!friends.some(f=>f.id===activeFriend.id)){activeFriend=null;resetChat();}
 }
@@ -286,7 +301,7 @@ function renderRequests(){
   $('outgoingList').innerHTML=outgoing.length?outgoing.map(r=>{const p=profileMap[r.receiver_id]||{id:r.receiver_id,username:'unknown'};return profileCard(p,'<span class="muted">Waiting</span><button class="btn small" data-action="cancel" data-id="'+esc(r.id)+'">Cancel</button>');}).join(''):'<div class="empty">No sent requests waiting.</div>';
 }
 function renderChatFriends(){
-  $('chatFriends').innerHTML=friends.length?friends.map(p=>'<button class="chatpick '+(activeFriend&&activeFriend.id===p.id?'active':'')+'" data-action="chat" data-id="'+esc(p.id)+'"><span class="avatar">'+esc(initials(displayName(p)))+'</span><span><strong class="username">'+esc(displayName(p))+'</strong><span class="handle" style="display:block">@'+esc(p.username)+'</span></span></button>').join(''):'<div class="empty">Add a friend to start chatting.</div>';
+  $('chatFriends').innerHTML=friends.length?friends.map(p=>'<button class="chatpick '+(activeFriend&&activeFriend.id===p.id?'active':'')+'" data-action="chat" data-id="'+esc(p.id)+'"><span class="avatar">'+esc(initials(displayName(p)))+'</span><span><strong class="username">'+esc(displayName(p))+'</strong><span class="handle" style="display:block">@'+esc(p.username)+'</span>'+presenceBadge(p)+'</span></button>').join(''):'<div class="empty">Add a friend to start chatting.</div>';
 }
 function resetChat(){
   $('chatTitle').textContent='Choose a friend';$('chatSubtitle').textContent='Your direct messages appear here.';
@@ -604,6 +619,52 @@ function toggleCamera(){
   $('cameraCall').textContent=enabled?'Turn camera off':'Turn camera on';
 }
 
+function setFriendPresence(id,online,unknown=false){
+  if(online){onlineFriends.add(id);unknownPresence.delete(id);}
+  else{onlineFriends.delete(id);if(unknown)unknownPresence.add(id);else unknownPresence.delete(id);}
+  renderPresenceChanged();
+}
+function subscribeOwnPresence(){
+  if(!me)return;
+  if(myPresenceChannel){try{db.removeChannel(myPresenceChannel)}catch(e){}myPresenceChannel=null;}
+  const channel=db.channel('cyber-presence:'+me.id,{config:{private:true,presence:{key:me.id}}});
+  myPresenceChannel=channel;
+  channel.subscribe(async state=>{
+    if(state==='SUBSCRIBED'){
+      try{await channel.track({user_id:me.id,username:myProfile?.username||'',display_name:myProfile?.display_name||'',online_at:new Date().toISOString()});}
+      catch(e){console.warn('CYBER online presence could not be published:',e);}
+    }
+  });
+}
+function syncPresenceWatchers(){
+  if(!me)return;
+  const ids=new Set(friends.map(f=>f.id).filter(Boolean).slice(0,60));
+  for(const [id,channel] of presenceWatchers.entries()){
+    if(!ids.has(id)){try{db.removeChannel(channel)}catch(e){}presenceWatchers.delete(id);onlineFriends.delete(id);unknownPresence.delete(id);}
+  }
+  ids.forEach(id=>{
+    if(presenceWatchers.has(id))return;
+    const channel=db.channel('cyber-presence:'+id,{config:{private:true,presence:{key:id}}});
+    const refresh=()=>{
+      const state=channel.presenceState()||{};
+      const online=Object.values(state).some(entries=>Array.isArray(entries)&&entries.some(entry=>entry&&entry.user_id===id));
+      setFriendPresence(id,online,false);
+    };
+    channel.on('presence',{event:'sync'},refresh)
+      .on('presence',{event:'join'},refresh)
+      .on('presence',{event:'leave'},()=>setTimeout(refresh,80))
+      .subscribe(state=>{
+        if(state==='SUBSCRIBED')refresh();
+        else if(state==='CHANNEL_ERROR'||state==='TIMED_OUT')setFriendPresence(id,false,true);
+      });
+    presenceWatchers.set(id,channel);
+  });
+}
+function clearPresenceChannels(){
+  if(myPresenceChannel){try{db.removeChannel(myPresenceChannel)}catch(e){}myPresenceChannel=null;}
+  for(const channel of presenceWatchers.values()){try{db.removeChannel(channel)}catch(e){}}
+  presenceWatchers.clear();onlineFriends.clear();unknownPresence.clear();
+}
 function subscribeRealtime(){
   if(chatChannel)db.removeChannel(chatChannel);
   chatChannel=db.channel('cyber-social-'+me.id)
