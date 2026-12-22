@@ -377,6 +377,21 @@ body.cyber-focus-mode .hero-motion-layer,body.cyber-focus-mode .hero-showcase,bo
 
 /* CYBER hotfix: never leave the library or HQ hidden if scroll observers fail */
 html.motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important;visibility:visible!important}
+
+/* CYBER 2027 refresh — polished year-start identity */
+.refresh-chip{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:9px 13px;border:1px solid #72eaff55;border-radius:999px;background:linear-gradient(100deg,#55d8ff12,#9d6bff18);color:#dceeff;font:900 9px/1.2 "DM Sans",sans-serif;letter-spacing:.17em;box-shadow:0 8px 30px #0003,inset 0 0 18px #55d8ff08}
+.refresh-chip i{width:7px;height:7px;border-radius:50%;background:#70edff;box-shadow:0 0 13px #70edff;animation:refreshDot 1.8s ease-in-out infinite}
+@keyframes refreshDot{50%{opacity:.35;transform:scale(.72)}}
+.hero{border-bottom-color:#7b71e944;background-image:radial-gradient(ellipse at 76% 44%,#4c3c8a 0%,#25264e 28%,#11192d 58%,#080910 84%),linear-gradient(110deg,#55d8ff08,#9b72ff0c)}
+.hero h1{max-width:650px}
+.hero h1 span{background-image:linear-gradient(90deg,#fff 0%,#6deaff 43%,#b79aff 78%,#fff 100%);filter:drop-shadow(0 8px 22px #65dfff25)}
+.cyber-upgrade{background:radial-gradient(ellipse at 12% 0%,#55d8ff10,transparent 42%),radial-gradient(ellipse at 92% 100%,#9d6bff18,transparent 46%),linear-gradient(180deg,#0c1020,#090c17);border-bottom-color:#8e72ff30}
+.upgrade-head h2{max-width:690px;line-height:.98}
+.upgrade-item{border-color:#ffffff20;background:linear-gradient(145deg,#1b2033,#10131f);box-shadow:inset 0 1px #ffffff08,0 10px 28px #0002}
+.upgrade-item:hover{border-color:#70eaff88;box-shadow:0 14px 35px #0006,0 0 25px #58dfff10}
+@media(max-width:760px){.refresh-chip{font-size:8px;letter-spacing:.12em}.hero h1{font-size:clamp(65px,15vw,92px)}.upgrade-head h2{font-size:31px}}
+@media(prefers-reduced-motion:reduce){.refresh-chip i{animation:none}}
+
 </style>
 </head>
 <body>
@@ -388,7 +403,7 @@ html.motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important
 <a href="#discover">Discover</a>
 <a href="#categories">Categories</a>
 <a href="#about">About</a>
-<a href="cyber-collision.html" class="nav-live">Live Event ↗</a>
+
 <a href="updates.html">What's New</a>
 <a href="social.html">Friends &amp; Chat</a>
 <a href="submit-game.html">Submit a game</a>
@@ -401,9 +416,10 @@ html.motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important
 <section class="hero">
 <div class="wrap">
 <div class="hero-inner">
+<div class="refresh-chip"><i></i> CYBER 2027 REFRESH · MADE FOR YOUR NEXT SESSION</div>
 <div class="eyebrow">One account. A world of games.</div>
-<h1>ENTER YOUR <span>NEXT WORLD.</span></h1>
-<p>Your next obsession is one click away. Discover new worlds, build your player identity and keep every adventure connected. This is CYBER. Game on.</p>
+<h1>NEW YEAR. <span>NEW CYBER.</span></h1>
+<p>We did a refresh for 2027 for you — a cleaner homepage, a sharper look and quicker ways to jump into your next game. Your favourite CYBER worlds and player tools are still here. Pick a game and get back in.</p>
 <div class="actions">
 <a class="btn primary" href="#discover">Explore games &nbsp; ↘</a>
 <button class="btn" id="heroAccount">Create free account</button>
@@ -440,7 +456,7 @@ html.motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important
 <div class="quickbar-actions"><button class="quick-action hot" id="cyberCommandOpen">⌘ QUICK JUMP</button><button class="quick-action" id="cyberContinue">▶ CONTINUE</button><button class="quick-action" id="cyberRandom">⤨ RANDOM DROP</button><button class="quick-action" id="cyberShare">↗ SHARE CYBER</button><button class="quick-action" id="cyberFocus">◉ FOCUS MODE</button></div>
 </div></section>
 <section class="cyber-upgrade" id="cyber-upgrade"><div class="wrap">
-<div class="upgrade-head"><div><span class="kicker">PLATFORM UPDATE 2.0 · 03 DEC 2026</span><h2>THE CYBER SYSTEMS UPGRADE</h2></div><p>More ways to discover, save, launch and personalise your next session.</p></div>
+<div class="upgrade-head"><div><span class="kicker">CYBER 2027 REFRESH · NEW YEAR UPDATE</span><h2>WE DID A REFRESH FOR 2027 FOR YOU</h2></div><p>A fresher look, a cleaner front page and quicker ways to discover, save and launch your next session.</p></div>
 <div class="upgrade-grid">
 <div class="upgrade-item"><i>⌘</i><b>Quick jump</b><span>Search and launch from one command bar</span></div><div class="upgrade-item"><i>♡</i><b>Game vault</b><span>Save favourites across visits on this device</span></div><div class="upgrade-item"><i>⤨</i><b>Random drop</b><span>Let CYBER pick your next game</span></div><div class="upgrade-item"><i>▶</i><b>Continue playing</b><span>Jump back into your latest game</span></div><div class="upgrade-item"><i>✦</i><b>Daily login XP</b><span>Collect a daily XP reward</span></div><div class="upgrade-item"><i>🔥</i><b>Login streak</b><span>Track consecutive days on CYBER</span></div><div class="upgrade-item"><i>↗</i><b>Share the portal</b><span>Send CYBER to your friends</span></div><div class="upgrade-item"><i>⌨</i><b>Keyboard controls</b><span>Quick shortcuts for desktop players</span></div><div class="upgrade-item"><i>◉</i><b>Focus mode</b><span>Quiet the visuals for a cleaner session</span></div><div class="upgrade-item"><i>◌</i><b>Motion control</b><span>Turn animations off whenever you want</span></div>
 </div></div></section>
