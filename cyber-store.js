@@ -7,6 +7,7 @@ const read=()=>{try{const x=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');re
 const write=x=>{try{localStorage.setItem(STORE_KEY,JSON.stringify(x))}catch(e){}};
 let installed=read(),busy=new Set(),games=new Map();
 const toast=message=>{let old=$('.cyber-store-toast');if(old)old.remove();const el=document.createElement('div');el.className='cyber-store-toast';el.setAttribute('role','status');el.textContent=message;document.body.append(el);setTimeout(()=>el.remove(),3800)};
+const setText=(el,value)=>{if(el&&el.textContent!==value)el.textContent=value};
 const gameName=card=>$('h3',card)?.textContent.trim()||'CYBER GAME';
 const gameHref=anchor=>{try{const u=new URL(anchor.getAttribute('href'),location.href);if(u.origin!==location.origin||!u.pathname.toLowerCase().endsWith('.html'))return null;return u}catch(e){return null}};
 function collect(){
@@ -21,9 +22,9 @@ function collect(){
 function titleForPath(path){return games.get(path)?.name||decodeURIComponent(path.split('/').pop()||'CYBER Game').replace(/\.html?$/i,'').replace(/[-_]/g,' ')}
 function setAnchor(a,path){
  const item=installed[path],isBusy=busy.has(path);
- if(isBusy){a.textContent='PREPARING…';a.classList.remove('cyber-installed');a.setAttribute('aria-label','Preparing game download');return}
- if(item){a.textContent='PLAY NOW  ↗';a.classList.add('cyber-installed');a.setAttribute('aria-label','Play downloaded game '+(item.name||titleForPath(path)));a.dataset.cyberInstalled='true'}
- else{a.textContent='DOWNLOAD  ↓';a.classList.remove('cyber-installed');a.setAttribute('aria-label','Download '+titleForPath(path)+' before playing');a.dataset.cyberInstalled='false'}
+ if(isBusy){setText(a,'PREPARING…');a.classList.remove('cyber-installed');a.setAttribute('aria-label','Preparing game download');return}
+ if(item){setText(a,'PLAY NOW  ↗');a.classList.add('cyber-installed');a.setAttribute('aria-label','Play downloaded game '+(item.name||titleForPath(path)));a.dataset.cyberInstalled='true'}
+ else{setText(a,'DOWNLOAD  ↓');a.classList.remove('cyber-installed');a.setAttribute('aria-label','Download '+titleForPath(path)+' before playing');a.dataset.cyberInstalled='false'}
 }
 function refresh(){
  collect();
@@ -32,7 +33,7 @@ function refresh(){
  [spotlight,feature].forEach(a=>{
   if(!a)return;const u=gameHref(a);if(!u||!games.has(u.pathname))return;
   const path=u.pathname;
-  a.textContent=busy.has(path)?'PREPARING DOWNLOAD…':installed[path]?'PLAY GAME  ↗':'DOWNLOAD GAME  ↓';
+  setText(a,busy.has(path)?'PREPARING DOWNLOAD…':installed[path]?'PLAY GAME  ↗':'DOWNLOAD GAME  ↓');
   a.dataset.cyberGamePath=path;
  });
  renderLibrary();
@@ -122,7 +123,7 @@ document.addEventListener('click',event=>{
  if(!installed[g.id]){event.preventDefault();event.stopImmediatePropagation();installGame(g,a)}
 },true);
 function watch(){
- const grid=$('#gameGrid');if(grid)new MutationObserver(()=>refresh()).observe(grid,{childList:true,subtree:true});
+ const grid=$('#gameGrid');if(grid)new MutationObserver(()=>refresh()).observe(grid,{childList:true});
  ['#cyberSpotlightPlay','#hqFeatureLink'].forEach(sel=>{const a=$(sel);if(a)new MutationObserver(()=>refresh()).observe(a,{attributes:true,attributeFilter:['href']})});
 }
 createStoreChrome();
