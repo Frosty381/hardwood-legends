@@ -344,7 +344,7 @@ R_.pch=()=>H('pch',`<div class='pg'>${hd('Challenges')}`+act().map(([k,c])=>`<sp
 R_.plk=()=>{const A={win:'First win',g5:'5 greens in one game',d3:'3 dunks in one game',dr:'Drafted into the NBA',champ:'Champion',dom:'Domination level 5'};
  H('plk',`<div class='pg'>${hd('Locker Room')}<label>Team colors<select id='l_tm'>${TEAMS.map((t,i)=>`<option value='${i}' ${i===SV.br.tm?'selected':''}>${t.n}</option>`).join('')}</select></label><label>Team name<input id='l_nm' value='${SV.br.nm}' maxlength='16'></label><label>Shoes<select id='l_sh'>${[['f4f4f4','White'],['ff3b30','Red'],['1e90ff','Blue'],['ffd400','Gold'],['16c172','Green'],['111111','Black']].map(([v,n])=>`<option value='${v}' ${v===SV.shoe?'selected':''}>${n}</option>`).join('')}</select></label>${bt('Save look','lkSave')}${SV.cr?`<span>${SV.cr.nm}: ${SV.cs.w}-${SV.cs.l} career, ${SV.cs.pts} pts</span>`:''}<b>Achievements</b>`+Object.keys(A).map(k=>`<span>${SV.ac[k]?'[\u2713]':'[ ]'} ${A[k]}</span>`).join('')+'</div>'+BK)};
 function lkSave(){SV.br.tm=+$('l_tm').value;SV.br.nm=$('l_nm').value.trim()||'My Squad';SV.shoe=$('l_sh').value;save();toast('Saved',700)}
-function finish(){const w=st.sc[0]>st.sc[1],k=MODE&&MODE.k;ST.win=w;ST.pts=st.sc[0];ST.opp=st.sc[1];
+function finish(){const w=st.sc[0]>st.sc[1],k=MODE&&MODE.k;if(w)window.dispatchEvent(new CustomEvent('cyber:quest-progress',{detail:{type:'matchWin',value:1}}));ST.win=w;ST.pts=st.sc[0];ST.opp=st.sc[1];
  const vc=st.sc[0]*8+(w?200:50),mt=st.sc[0]*5+(w?150:30);SV.vc+=vc;SV.mt+=mt;const L=['+'+vc+' VC','+'+mt+' MT'];
  if(w)SV.ac.win=1;if(ST.g>=5)SV.ac.g5=1;if(ST.d>=3)SV.ac.d3=1;
  if(k==='car'){const c=SV.cr;SV.cs.g++;w?SV.cs.w++:SV.cs.l++;SV.cs.pts+=st.sc[0];c.rep+=w?3:-1;const[i,g]=stage();if(!g&&i>0)L.push('Advanced to '+STG[i][0]+'!');if(i===6&&w&&SV.cs.w%6===0){SV.ac.champ=1;SV.packs++;L.push('NBA CHAMPION! +1 pack')}}
@@ -365,4 +365,5 @@ let last=performance.now();const camL=new V(0,1,0);
 </script><script src="cyber-player.js"></script>
 <script src="cyber-device.js"></script>
 <script src="cyber-admin.js"></script>
+<script src="cyber-collision-quest.js"></script>
 </body></html>
